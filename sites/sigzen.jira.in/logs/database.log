@@ -1,0 +1,150 @@
+2026-07-14 00:24:06,442 WARNING database DDL Query made to DB:
+create table `tabWork Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`subject` varchar(140),
+`project` varchar(140),
+`work_item_type` varchar(140),
+`status` varchar(140) DEFAULT 'To Do',
+`priority` varchar(140),
+`sprint` varchar(140),
+`resolved_on` datetime(6),
+`assignee` varchar(140),
+`reporter` varchar(140),
+`parent_work_item` varchar(140),
+`is_group` tinyint(4) NOT NULL DEFAULT 0,
+`billable` tinyint(4) NOT NULL DEFAULT 0,
+`description` longtext,
+`functional_estimated_hours` decimal(21,9) NOT NULL DEFAULT 0.0,
+`development_estimated_hours` decimal(21,9) NOT NULL DEFAULT 0.0,
+`lft` int(11) NOT NULL DEFAULT 0,
+`rgt` int(11) NOT NULL DEFAULT 0,
+`old_parent` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `project`(`project`),
+index `status`(`status`),
+index `sprint`(`sprint`),
+index `parent_work_item`(`parent_work_item`),
+index `lft`(`lft`),
+index `rgt`(`rgt`),
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-07-14 00:24:06,561 WARNING database DDL Query made to DB:
+create table `tabHour Request` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`work_item` varchar(140),
+`project` varchar(140),
+`employee` varchar(140),
+`team` varchar(140),
+`additional_hours` decimal(21,9) NOT NULL DEFAULT 0.0,
+`status` varchar(140) DEFAULT 'Pending',
+`approved_by` varchar(140),
+`reason` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-07-14 00:24:06,653 WARNING database DDL Query made to DB:
+create table `tabSprint` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`sprint_name` varchar(140),
+`project` varchar(140),
+`status` varchar(140) DEFAULT 'Future',
+`start_date` date,
+`end_date` date,
+`goal` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `project`(`project`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-07-14 00:24:06,730 WARNING database DDL Query made to DB:
+create table `tabWork Item Priority` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`priority_name` varchar(140) UNIQUE,
+`rank` int(11) NOT NULL DEFAULT 0,
+`color` varchar(140),
+`description` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-07-14 00:24:06,804 WARNING database DDL Query made to DB:
+create table `tabWork Item Allocation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`employee` varchar(140),
+`employee_name` varchar(140),
+`team` varchar(140),
+`allocated_hours` decimal(21,9) NOT NULL DEFAULT 0.0,
+`consumed_hours` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remaining_hours` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-07-14 00:24:07,967 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTimesheet Detail` ADD COLUMN `work_item` varchar(140)
+2026-07-14 00:24:08,046 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject` ADD COLUMN `project_key` varchar(140) UNIQUE, ADD COLUMN `is_billable` tinyint(4) NOT NULL DEFAULT 0
+2026-07-14 00:24:08,046 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject` ADD UNIQUE INDEX IF NOT EXISTS project_key (`project_key`)
+2026-07-14 00:24:08,374 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTimesheet Detail` ADD COLUMN `team` varchar(140)
+2026-07-14 00:24:10,087 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIssue` ADD COLUMN `billable` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `work_item` varchar(140), ADD COLUMN `change_request` varchar(140)

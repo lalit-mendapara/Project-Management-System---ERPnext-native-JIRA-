@@ -1,0 +1,68 @@
+set -o pipefail; /usr/bin/mariadb-dump --user=_51e1359640926115 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _51e1359640926115 | /usr/bin/gzip >> ./mysite.in/private/backups/20260709_183001-mysite_in-database.sql.gz
+
+Backup Summary for mysite.in at 2026-07-09 18:30:03.664539
+Config  : /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260709_183001-mysite_in-site_config_backup.json 198.0B
+Database: /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260709_183001-mysite_in-database.sql.gz 930.3KiB
+Backup for Site mysite.in has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_51e1359640926115 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _51e1359640926115 | /usr/bin/gzip >> ./mysite.in/private/backups/20260710_123001-mysite_in-database.sql.gz
+
+Backup Summary for mysite.in at 2026-07-10 12:30:03.653330
+Config  : /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260710_123001-mysite_in-site_config_backup.json 248.0B
+Database: /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260710_123001-mysite_in-database.sql.gz 940.1KiB
+Backup for Site mysite.in has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_51e1359640926115 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _51e1359640926115 | /usr/bin/gzip >> ./mysite.in/private/backups/20260710_183003-mysite_in-database.sql.gz
+
+Backup Summary for mysite.in at 2026-07-10 18:30:04.530684
+Config  : /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260710_183003-mysite_in-site_config_backup.json 248.0B
+Database: /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260710_183003-mysite_in-database.sql.gz 966.1KiB
+Backup for Site mysite.in has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_51e1359640926115 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _51e1359640926115 | /usr/bin/gzip >> ./mysite.in/private/backups/20260711_123002-mysite_in-database.sql.gz
+
+Backup Summary for mysite.in at 2026-07-11 12:30:03.367564
+Config  : /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260711_123002-mysite_in-site_config_backup.json 248.0B
+Database: /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260711_123002-mysite_in-database.sql.gz 1012.1KiB
+Backup for Site mysite.in has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_51e1359640926115 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _51e1359640926115 | /usr/bin/gzip >> ./mysite.in/private/backups/20260711_183002-mysite_in-database.sql.gz
+
+Backup Summary for mysite.in at 2026-07-11 18:30:03.768601
+Config  : /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260711_183002-mysite_in-site_config_backup.json 248.0B
+Database: /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260711_183002-mysite_in-database.sql.gz 1.0MiB
+Backup for Site mysite.in has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_51e1359640926115 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _51e1359640926115 | /usr/bin/gzip >> ./mysite.in/private/backups/20260713_123003-mysite_in-database.sql.gz
+
+Backup Summary for mysite.in at 2026-07-13 12:30:04.326609
+Config  : /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260713_123003-mysite_in-site_config_backup.json 270.0B
+Database: /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260713_123003-mysite_in-database.sql.gz 1.1MiB
+Backup for Site mysite.in has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_51e1359640926115 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _51e1359640926115 | /usr/bin/gzip >> ./mysite.in/private/backups/20260713_183003-mysite_in-database.sql.gz
+
+Backup Summary for mysite.in at 2026-07-13 18:30:04.383266
+Config  : /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260713_183003-mysite_in-site_config_backup.json 270.0B
+Database: /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260713_183003-mysite_in-database.sql.gz 1.2MiB
+Backup for Site mysite.in has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_51e1359640926115 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _51e1359640926115 | /usr/bin/gzip >> ./mysite.in/private/backups/20260714_183002-mysite_in-database.sql.gz
+
+Backup Summary for mysite.in at 2026-07-14 18:30:03.984233
+Config  : /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260714_183002-mysite_in-site_config_backup.json 270.0B
+Database: /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260714_183002-mysite_in-database.sql.gz 1.3MiB
+Backup for Site mysite.in has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_d0338294641dbcdb --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _d0338294641dbcdb | /usr/bin/gzip >> ./sigzen.jira.in/private/backups/20260714_183003-sigzen_jira_in-database.sql.gz
+
+Backup Summary for sigzen.jira.in at 2026-07-14 18:30:05.480362
+Config  : /home/lalit/frappe/frappe-bench/sites/sigzen.jira.in/private/backups/20260714_183003-sigzen_jira_in-site_config_backup.json 194.0B
+Database: /home/lalit/frappe/frappe-bench/sites/sigzen.jira.in/private/backups/20260714_183003-sigzen_jira_in-database.sql.gz 944.7KiB
+Backup for Site sigzen.jira.in has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_51e1359640926115 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _51e1359640926115 | /usr/bin/gzip >> ./mysite.in/private/backups/20260715_123005-mysite_in-database.sql.gz
+
+Backup Summary for mysite.in at 2026-07-15 12:30:06.446289
+Config  : /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260715_123005-mysite_in-site_config_backup.json 270.0B
+Database: /home/lalit/frappe/frappe-bench/sites/mysite.in/private/backups/20260715_123005-mysite_in-database.sql.gz 1.3MiB
+Backup for Site mysite.in has been successfully completed
+File ./sigzen.jira.in/private/backups/20260714_183003-sigzen_jira_in-site_config_backup.json is recent
+File ./sigzen.jira.in/private/backups/20260714_183003-sigzen_jira_in-database.sql.gz is recent
+set -o pipefail; /usr/bin/mariadb-dump --user=_d0338294641dbcdb --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _d0338294641dbcdb | /usr/bin/gzip >> ./sigzen.jira.in/private/backups/20260715_123006-sigzen_jira_in-database.sql.gz
+
+Backup Summary for sigzen.jira.in at 2026-07-15 12:30:07.844543
+Config  : /home/lalit/frappe/frappe-bench/sites/sigzen.jira.in/private/backups/20260715_123006-sigzen_jira_in-site_config_backup.json 194.0B
+Database: /home/lalit/frappe/frappe-bench/sites/sigzen.jira.in/private/backups/20260715_123006-sigzen_jira_in-database.sql.gz 949.2KiB
+Backup for Site sigzen.jira.in has been successfully completed

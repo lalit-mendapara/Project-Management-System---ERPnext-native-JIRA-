@@ -1,0 +1,11 @@
+{
+ "db_name": "_d0338294641dbcdb",
+ "db_password": "cEHQe1X3B31aHPk6",
+ "db_type": "mariadb",
+ "db_user": "_d0338294641dbcdb",
+ "installed_apps": [
+  "frappe",
+  "erpnext",
+  "sigzen_agile"
+ ]
+}

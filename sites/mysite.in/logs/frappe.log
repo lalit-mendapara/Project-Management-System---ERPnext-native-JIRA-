@@ -1,0 +1,114 @@
+2026-07-14 21:26:24,891 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'txt': '', 'doctype': 'Work Item Type', 'ignore_user_permissions': '0', 'reference_doctype': 'Work Item', 'page_length': '10', 'link_fieldname': 'work_item_type', 'filters': '{"name":["in",["Epic"]]}', 'cmd': 'frappe.desk.search.search_link'}
+2026-07-14 21:27:35,452 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'txt': '', 'doctype': 'Work Item Type', 'ignore_user_permissions': '0', 'reference_doctype': 'Work Item', 'page_length': '10', 'link_fieldname': 'work_item_type', 'filters': '{"name":["in",["Epic"]]}', 'cmd': 'frappe.desk.search.search_link'}
+2026-07-14 21:30:37,331 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'txt': '', 'doctype': 'Work Item Priority', 'ignore_user_permissions': '0', 'reference_doctype': 'Work Item', 'page_length': '10', 'link_fieldname': 'priority', 'cmd': 'frappe.desk.search.search_link'}
+2026-07-14 21:32:08,585 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"docstatus":0,"doctype":"Work Item","name":"new-work-item-vcykfmodkr","__islocal":1,"__unsaved":1,"owner":"fc@sigzen.com","status":"To Do","approval_status":"Pending PO","is_group":0,"billable":1,"allocations":[],"reporter":"fc@sigzen.com","assignee":"fh@sigzen.com","subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","parent_work_item":null,"priority":"High"}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 21:36:09,891 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doctype': 'Work Item', 'name': 'ERPX-3', 'cmd': 'frappe.desk.form.load.getdoc'}
+2026-07-14 21:37:15,851 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doctype': 'Work Item', 'name': 'ERPX-3', 'cmd': 'frappe.desk.form.load.getdoc'}
+2026-07-14 21:39:39,860 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doctype': 'Work Item Type', 'fieldname': 'hierarchy_level', 'filters': 'Epic', 'cmd': 'frappe.client.get_value'}
+2026-07-14 21:39:51,949 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:04:49.753048","modified_by":"fc@sigzen.com","docstatus":0,"idx":0,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","approval_status":"Pending PO","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__last_sync_on":"2026-07-15T04:39:39.452Z","__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 21:39:58,124 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doctype': 'Work Item Type', 'fieldname': 'hierarchy_level', 'filters': 'Epic', 'cmd': 'frappe.client.get_value'}
+2026-07-14 21:40:17,656 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doctype': 'Work Item Type', 'fieldname': 'hierarchy_level', 'filters': 'Epic', 'cmd': 'frappe.client.get_value'}
+2026-07-14 21:43:25,771 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:04:49.753048","modified_by":"fc@sigzen.com","docstatus":0,"idx":0,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","approval_status":"Approved","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__last_sync_on":"2026-07-15T04:42:33.942Z","__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 21:43:55,605 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:04:49.753048","modified_by":"fc@sigzen.com","docstatus":0,"idx":0,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","approval_status":"Approved","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__last_sync_on":"2026-07-15T04:42:33.942Z","__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 21:44:33,670 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:04:49.753048","modified_by":"fc@sigzen.com","docstatus":0,"idx":0,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","approval_status":"Pending PO","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__last_sync_on":"2026-07-15T04:42:33.942Z","__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 21:45:08,986 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:04:49.753048","modified_by":"fc@sigzen.com","docstatus":0,"idx":0,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","approval_status":"Pending PO","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__last_sync_on":"2026-07-15T04:44:59.368Z","__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 21:47:19,107 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:04:49.753048","modified_by":"fc@sigzen.com","docstatus":0,"idx":0,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","approval_status":"Pending PO","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__last_sync_on":"2026-07-15T04:47:14.451Z","__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 21:48:06,059 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:04:49.753048","modified_by":"fc@sigzen.com","docstatus":0,"idx":0,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","approval_status":"Pending PO","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__last_sync_on":"2026-07-15T04:48:04.253Z","__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 21:52:45,932 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:04:49.753048","modified_by":"fc@sigzen.com","docstatus":0,"idx":3,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","approval_status":"Pending PO","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__last_sync_on":"2026-07-15T04:52:35.571Z","__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 22:00:01,393 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:04:49.753048","modified_by":"fc@sigzen.com","docstatus":0,"idx":3,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","approval_status":"Pending PO","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__last_sync_on":"2026-07-15T04:53:05.342Z","__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 22:27:04,414 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:56:32.434576","modified_by":"po@sigzen.com","docstatus":0,"idx":3,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","approval_status":"Draft","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 22:34:18,352 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doctype': 'Work Item Type', 'fieldname': 'hierarchy_level', 'filters': 'Epic', 'cmd': 'frappe.client.get_value'}
+2026-07-14 22:35:20,477 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doc': '{"name":"ERPX-3","owner":"fc@sigzen.com","creation":"2026-07-15 10:03:22.451494","modified":"2026-07-15 10:56:32.434576","modified_by":"po@sigzen.com","docstatus":0,"idx":3,"subject":"Sales Module Implementation","project":"PROJ-0009","work_item_type":"Epic","status":"To Do","priority":"High","assignee":"","reporter":"fc@sigzen.com","is_group":0,"billable":1,"description":"<div class=\\"ql-editor read-mode\\"><p>Client wants complete Sales Module including Quotation,</p><p>Sales Order,</p><p>Delivery,d</p><p>Invoice,</p><p>Reports.</p></div>","functional_estimated_hours":0,"development_estimated_hours":0,"lft":29,"rgt":30,"old_parent":"","doctype":"Work Item","allocations":[],"__last_sync_on":"2026-07-15T05:34:17.632Z","__unsaved":1}', 'action': 'Save', 'cmd': 'frappe.desk.form.save.savedocs'}
+2026-07-14 22:43:18,295 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'txt': 'Epic', 'doctype': 'Work Item Type', 'ignore_user_permissions': '0', 'reference_doctype': 'Work Item', 'page_length': '10', 'link_fieldname': 'work_item_type', 'docname': 'Epic', 'fields_to_fetch': '[]', 'cmd': 'frappe.client.validate_link_and_fetch'}
+2026-07-14 22:43:23,237 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'txt': 'Epic', 'doctype': 'Work Item Type', 'ignore_user_permissions': '0', 'reference_doctype': 'Work Item', 'page_length': '10', 'link_fieldname': 'work_item_type', 'docname': 'Epic', 'fields_to_fetch': '[]', 'cmd': 'frappe.client.validate_link_and_fetch'}
+2026-07-14 22:43:34,814 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doctype': 'Work Item Type', 'fieldname': 'hierarchy_level', 'filters': 'Story', 'cmd': 'frappe.client.get_value'}
+2026-07-14 22:53:37,358 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'work_item': 'ERPX-5', 'hours': '5', 'activity_type': 'development', 'cmd': 'sigzen_agile.sigzen_agile.doctype.work_item.work_item.log_time'}
+2026-07-14 23:28:54,500 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'doctype': 'Work Item', 'name': 'ERPX-5', 'cmd': 'frappe.desk.form.load.getdoc'}
+2026-07-14 23:39:05,761 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'txt': '', 'doctype': 'Sprint', 'ignore_user_permissions': '0', 'reference_doctype': 'Work Item', 'page_length': '10', 'link_fieldname': 'sprint', 'cmd': 'frappe.desk.search.search_link'}
+2026-07-14 23:39:13,673 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'txt': '', 'doctype': 'Sprint', 'ignore_user_permissions': '0', 'reference_doctype': 'Work Item', 'page_length': '10', 'link_fieldname': 'sprint', 'cmd': 'frappe.desk.search.search_link'}
+2026-07-15 00:14:07,250 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'role': 'Functional Head', 'permlevel': '3', 'doctype': 'Work Item', 'ptype': 'write', 'value': '1', 'if_owner': '0', 'cmd': 'frappe.core.page.permission_manager.permission_manager.update'}
+2026-07-15 00:14:45,372 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'role': 'Functional Head', 'permlevel': '3', 'doctype': 'Work Item', 'ptype': 'write', 'value': '1', 'if_owner': '0', 'cmd': 'frappe.core.page.permission_manager.permission_manager.update'}
+2026-07-15 00:15:15,070 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'role': 'Functional Head', 'permlevel': '0', 'doctype': 'Work Item', 'ptype': 'write', 'value': '0', 'if_owner': '0', 'cmd': 'frappe.core.page.permission_manager.permission_manager.update'}
+2026-07-15 00:17:26,465 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'role': 'Functional Head', 'permlevel': '3', 'doctype': 'Work Item', 'ptype': 'write', 'value': '1', 'if_owner': '0', 'cmd': 'frappe.core.page.permission_manager.permission_manager.update'}
+2026-07-15 00:22:55,180 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'parent': 'Work Item', 'role': 'Product Owner', 'permlevel': '2', 'cmd': 'frappe.core.page.permission_manager.permission_manager.add'}
+2026-07-15 00:23:58,287 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'parent': 'Work Item', 'role': 'Product Owner', 'permlevel': '2', 'cmd': 'frappe.core.page.permission_manager.permission_manager.add'}
+2026-07-15 00:25:04,150 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'parent': 'Work Item', 'role': 'Product Owner', 'permlevel': '2', 'cmd': 'frappe.core.page.permission_manager.permission_manager.add'}
+2026-07-15 00:30:46,404 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'parent': 'Work Item', 'role': 'Product Owner', 'permlevel': '2', 'cmd': 'frappe.core.page.permission_manager.permission_manager.add'}
+2026-07-15 00:51:46,226 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'parent': 'Work Item', 'role': 'Product Owner', 'permlevel': '2', 'cmd': 'frappe.core.page.permission_manager.permission_manager.add'}
+2026-07-15 00:52:37,749 ERROR frappe New Exception collected in error log
+Site: mysite.in
+Form Dict: {'parent': 'Work Item', 'role': 'Product Owner', 'permlevel': '2', 'cmd': 'frappe.core.page.permission_manager.permission_manager.add'}

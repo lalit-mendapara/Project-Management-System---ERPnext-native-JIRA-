@@ -1,0 +1,671 @@
+2026-07-09 00:58:10,060 DEBUG cd frappe-bench && uv venv env --seed --python python3
+2026-07-09 00:58:12,662 LOG Getting frappe
+2026-07-09 00:58:12,662 DEBUG cd frappe-bench/apps && git clone https://github.com/frappe/frappe.git --branch version-16 --depth 1 --origin upstream
+2026-07-09 00:58:19,933 LOG Installing frappe
+2026-07-09 00:58:19,934 DEBUG cd /home/lalit/frappe/frappe-bench && uv pip install --quiet -e /home/lalit/frappe/frappe-bench/apps/frappe  --python /home/lalit/frappe/frappe-bench/env/bin/python
+2026-07-09 00:58:40,346 DEBUG cd /home/lalit/frappe/frappe-bench/apps/frappe && yarn install --check-files
+2026-07-09 00:59:07,664 DEBUG cd frappe-bench && bench build
+2026-07-09 00:59:07,751 INFO /home/lalit/.local/bin/bench build
+2026-07-09 00:59:19,034 LOG setting up backups
+2026-07-09 00:59:19,054 LOG backups were set up
+2026-07-09 00:59:19,054 INFO Bench frappe-bench initialized
+2026-07-09 01:00:24,402 INFO /home/lalit/.local/bin/bench setup procfile
+2026-07-09 01:00:44,240 WARNING /home/lalit/.local/bin/bench setup procfile executed with exit code 1
+2026-07-09 01:02:20,510 INFO /home/lalit/.local/bin/bench new-site mysite.in
+2026-07-09 01:03:35,353 INFO /home/lalit/.local/bin/bench new-site mysite.in
+2026-07-09 01:07:49,521 INFO /home/lalit/.local/bin/bench new-site mysite.in
+2026-07-09 01:08:33,506 INFO /home/lalit/.local/bin/bench get-app --branch version-16 https://github.com/frappe/erpnext.git
+2026-07-09 01:08:33,513 LOG Getting erpnext
+2026-07-09 01:08:33,513 DEBUG cd ./apps && git clone https://github.com/frappe/erpnext.git --branch version-16 --depth 1 --origin upstream
+2026-07-09 01:08:46,486 LOG Installing erpnext
+2026-07-09 01:08:46,487 DEBUG cd /home/lalit/frappe/frappe-bench && uv pip install --quiet -e /home/lalit/frappe/frappe-bench/apps/erpnext  --python /home/lalit/frappe/frappe-bench/env/bin/python
+2026-07-09 01:08:50,308 DEBUG cd /home/lalit/frappe/frappe-bench/apps/erpnext && yarn install --check-files
+2026-07-09 01:09:24,163 DEBUG bench build --app erpnext
+2026-07-09 01:09:24,250 INFO /home/lalit/.local/bin/bench build --app erpnext
+2026-07-09 01:09:45,549 INFO /home/lalit/.local/bin/bench start
+2026-07-09 01:09:45,787 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 01:09:45,791 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 01:09:45,793 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 01:09:45,804 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 01:09:45,816 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 01:12:21,478 INFO /home/lalit/.local/bin/bench start
+2026-07-09 01:12:21,706 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 01:12:21,710 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 01:12:21,715 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 01:12:21,743 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 01:12:21,743 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 02:08:17,100 INFO /home/lalit/.local/bin/bench start
+2026-07-09 02:08:17,369 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 02:08:17,370 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 02:08:17,372 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 02:08:17,382 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 02:08:17,388 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 02:10:15,705 INFO /home/lalit/.local/bin/bench new-site mysite.in
+2026-07-09 02:10:54,421 INFO /home/lalit/.local/bin/bench start
+2026-07-09 02:10:54,670 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 02:10:54,671 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 02:10:54,677 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 02:10:54,684 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 02:10:54,686 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 02:12:27,599 INFO /home/lalit/.local/bin/bench --site mysite.in add-to-hosts
+2026-07-09 02:14:49,970 INFO /home/lalit/.local/bin/bench start
+2026-07-09 02:15:18,104 INFO /home/lalit/.local/bin/bench starrt
+2026-07-09 02:15:20,566 INFO /home/lalit/.local/bin/bench start
+2026-07-09 02:15:20,799 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 02:15:20,799 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 02:15:20,805 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 02:15:20,805 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 02:15:20,805 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 02:16:14,226 INFO /home/lalit/.local/bin/bench use mysite.in
+2026-07-09 02:16:28,120 INFO /home/lalit/.local/bin/bench start
+2026-07-09 02:16:28,404 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 02:16:28,404 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 02:16:28,405 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 02:16:28,407 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 02:16:28,408 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 02:17:23,621 INFO /home/lalit/.local/bin/bench build
+2026-07-09 02:17:43,493 INFO /home/lalit/.local/bin/bench start
+2026-07-09 02:17:43,723 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 02:17:43,724 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 02:17:43,726 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 02:17:43,729 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 02:17:43,735 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 02:18:59,438 INFO /home/lalit/.local/bin/bench start
+2026-07-09 02:18:59,674 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 02:18:59,688 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 02:18:59,691 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 02:18:59,692 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 02:18:59,707 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 02:19:56,657 INFO /home/lalit/.local/bin/bench start
+2026-07-09 02:19:56,883 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 02:19:56,906 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 02:19:56,907 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 02:19:56,908 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 02:19:56,912 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 02:22:40,745 INFO /home/lalit/.local/bin/bench start
+2026-07-09 02:22:40,981 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 02:22:40,991 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 02:22:40,992 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 02:22:40,995 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 02:22:40,998 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 02:25:47,163 INFO /home/lalit/.local/bin/bench install-app erpnext
+2026-07-09 03:08:29,299 INFO /home/lalit/.local/bin/bench --site mysite.in set-config developer_mode 1
+2026-07-09 03:09:00,394 INFO /home/lalit/.local/bin/bench start
+2026-07-09 03:09:00,843 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 03:09:00,880 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 03:09:00,880 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 03:09:00,901 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 03:09:00,901 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 06:00:01,342 INFO /home/lalit/.local/bin/bench --verbose --site all backup
+2026-07-09 06:00:53,173 INFO /home/lalit/.local/bin/bench --site mysite.in set-config server_script_enabled true
+2026-07-09 06:01:00,963 INFO /home/lalit/.local/bin/bench start
+2026-07-09 06:01:01,271 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 06:01:01,320 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 06:01:01,327 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 06:01:01,333 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 06:01:01,342 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 06:06:29,891 INFO /home/lalit/.local/bin/bench --version
+2026-07-09 06:07:04,740 INFO /home/lalit/.local/bin/bench new-app --help
+2026-07-09 06:07:22,310 INFO /home/lalit/.local/bin/bench new-app sigzen_agile
+2026-07-09 06:07:22,315 LOG creating new app sigzen_agile
+2026-07-09 06:07:24,991 LOG Installing sigzen_agile
+2026-07-09 06:07:24,992 DEBUG cd /home/lalit/frappe/frappe-bench && uv pip install --quiet -e /home/lalit/frappe/frappe-bench/apps/sigzen_agile  --python /home/lalit/frappe/frappe-bench/env/bin/python
+2026-07-09 06:07:25,541 DEBUG bench build --app sigzen_agile
+2026-07-09 06:07:25,632 INFO /home/lalit/.local/bin/bench build --app sigzen_agile
+2026-07-09 06:07:32,335 INFO /home/lalit/.local/bin/bench --site mysite.in install-app sigzen_agile
+2026-07-09 06:08:34,042 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-09 06:09:09,985 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-09 06:10:08,946 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.spike.run
+2026-07-09 06:12:02,035 INFO /home/lalit/.local/bin/bench --site mysite.in uninstall-app sigzen_agile --yes --no-backup
+2026-07-09 06:12:08,908 INFO /home/lalit/.local/bin/bench --site mysite.in install-app sigzen_agile
+2026-07-09 06:13:37,105 INFO /home/lalit/.local/bin/bench start
+2026-07-09 06:17:34,175 INFO /home/lalit/.local/bin/bench start
+2026-07-09 06:17:34,427 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 06:17:34,428 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 06:17:34,428 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 06:17:34,430 INFO /home/lalit/.local/bin/bench schedule
+2026-07-09 06:17:34,438 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 23:51:06,408 INFO /home/lalit/.local/bin/bench start
+2026-07-09 23:51:06,713 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-09 23:51:06,723 INFO /home/lalit/.local/bin/bench watch
+2026-07-09 23:51:06,726 INFO /home/lalit/.local/bin/bench socketio
+2026-07-09 23:51:06,737 INFO /home/lalit/.local/bin/bench worker
+2026-07-09 23:51:06,740 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 00:00:01,378 INFO /home/lalit/.local/bin/bench --verbose --site all backup
+2026-07-10 01:58:12,510 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-10 01:58:33,626 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-10 01:59:40,913 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 02:00:13,470 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 02:00:56,089 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-10 02:01:05,862 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 02:01:17,418 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 02:01:55,752 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-10 02:02:05,705 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 02:02:47,184 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 03:09:28,357 INFO /home/lalit/.local/bin/bench start
+2026-07-10 03:09:28,690 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-10 03:09:28,710 INFO /home/lalit/.local/bin/bench socketio
+2026-07-10 03:09:28,716 INFO /home/lalit/.local/bin/bench worker
+2026-07-10 03:09:28,740 INFO /home/lalit/.local/bin/bench watch
+2026-07-10 03:09:28,743 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 04:06:09,405 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 05:34:37,096 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-10 05:34:49,011 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 05:35:15,546 INFO /home/lalit/.local/bin/bench start
+2026-07-10 05:35:15,857 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 05:35:15,872 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-10 05:35:15,875 INFO /home/lalit/.local/bin/bench worker
+2026-07-10 05:35:15,877 INFO /home/lalit/.local/bin/bench watch
+2026-07-10 05:35:15,889 INFO /home/lalit/.local/bin/bench socketio
+2026-07-10 05:40:24,094 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 05:40:44,462 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 05:41:47,669 INFO /home/lalit/.local/bin/bench start
+2026-07-10 05:41:47,915 INFO /home/lalit/.local/bin/bench socketio
+2026-07-10 05:41:47,917 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 05:41:47,920 INFO /home/lalit/.local/bin/bench worker
+2026-07-10 05:41:47,921 INFO /home/lalit/.local/bin/bench watch
+2026-07-10 05:41:47,922 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-10 05:55:51,051 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.utils.execute_in_shell --kwargs {"cmd":"true"}
+2026-07-10 05:55:51,685 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-10 05:56:06,757 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-10 05:56:16,196 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-10 06:00:03,119 INFO /home/lalit/.local/bin/bench --verbose --site all backup
+2026-07-10 06:00:22,766 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-10 06:00:34,190 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 06:00:51,230 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-10 06:00:57,189 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-10 06:01:05,626 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-10 06:01:16,809 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-10 06:02:50,858 INFO /home/lalit/.local/bin/bench start
+2026-07-10 06:02:51,102 INFO /home/lalit/.local/bin/bench worker
+2026-07-10 06:02:51,109 INFO /home/lalit/.local/bin/bench socketio
+2026-07-10 06:02:51,114 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 06:02:51,125 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-10 06:02:51,130 INFO /home/lalit/.local/bin/bench watch
+2026-07-10 06:06:30,586 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-10 06:06:41,284 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 06:26:20,698 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-10 06:26:31,744 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-10 21:29:36,546 INFO /home/lalit/.local/bin/bench start
+2026-07-10 21:30:01,423 INFO /home/lalit/.local/bin/bench start
+2026-07-10 21:33:47,269 INFO /home/lalit/.local/bin/bench start
+2026-07-10 21:33:47,617 INFO /home/lalit/.local/bin/bench watch
+2026-07-10 21:33:47,627 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-10 21:33:47,641 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 21:33:47,643 INFO /home/lalit/.local/bin/bench socketio
+2026-07-10 21:33:47,645 INFO /home/lalit/.local/bin/bench worker
+2026-07-10 23:28:56,587 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-10 23:29:02,873 INFO /home/lalit/.local/bin/bench restart
+2026-07-10 23:29:50,293 INFO /home/lalit/.local/bin/bench --site your-site-name console
+2026-07-10 23:29:59,851 INFO /home/lalit/.local/bin/bench start
+2026-07-10 23:30:00,120 INFO /home/lalit/.local/bin/bench watch
+2026-07-10 23:30:00,126 INFO /home/lalit/.local/bin/bench worker
+2026-07-10 23:30:00,133 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-10 23:30:00,137 INFO /home/lalit/.local/bin/bench socketio
+2026-07-10 23:30:00,148 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 23:30:07,302 INFO /home/lalit/.local/bin/bench --site your-site-name console
+2026-07-10 23:30:19,545 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-10 23:37:29,518 INFO /home/lalit/.local/bin/bench start
+2026-07-10 23:37:29,778 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-10 23:37:29,801 INFO /home/lalit/.local/bin/bench socketio
+2026-07-10 23:37:29,806 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 23:37:29,808 INFO /home/lalit/.local/bin/bench watch
+2026-07-10 23:37:29,817 INFO /home/lalit/.local/bin/bench worker
+2026-07-10 23:38:36,423 INFO /home/lalit/.local/bin/bench status
+2026-07-10 23:40:40,837 INFO /home/lalit/.local/bin/bench start
+2026-07-10 23:40:41,086 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-10 23:40:41,087 INFO /home/lalit/.local/bin/bench socketio
+2026-07-10 23:40:41,093 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 23:40:41,094 INFO /home/lalit/.local/bin/bench watch
+2026-07-10 23:40:41,097 INFO /home/lalit/.local/bin/bench worker
+2026-07-10 23:42:39,983 INFO /home/lalit/.local/bin/bench setup socketio
+2026-07-10 23:42:44,965 INFO /home/lalit/.local/bin/bench build
+2026-07-10 23:43:11,499 INFO /home/lalit/.local/bin/bench start
+2026-07-10 23:43:11,748 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-10 23:43:11,750 INFO /home/lalit/.local/bin/bench socketio
+2026-07-10 23:43:11,751 INFO /home/lalit/.local/bin/bench worker
+2026-07-10 23:43:11,755 INFO /home/lalit/.local/bin/bench watch
+2026-07-10 23:43:11,755 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 23:44:57,733 INFO /home/lalit/.local/bin/bench start
+2026-07-10 23:44:57,976 INFO /home/lalit/.local/bin/bench watch
+2026-07-10 23:44:57,984 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-10 23:44:57,985 INFO /home/lalit/.local/bin/bench socketio
+2026-07-10 23:44:58,008 INFO /home/lalit/.local/bin/bench schedule
+2026-07-10 23:44:58,014 INFO /home/lalit/.local/bin/bench worker
+2026-07-10 23:47:34,715 INFO /home/lalit/.local/bin/bench --site mysite.in config get-conf
+2026-07-10 23:47:34,720 WARNING /home/lalit/.local/bin/bench --site mysite.in config get-conf executed with exit code 2
+2026-07-11 00:00:01,785 INFO /home/lalit/.local/bin/bench --verbose --site all backup
+2026-07-11 05:35:20,944 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-11 05:35:47,257 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.client.get_count --kwargs {"doctype": "Property Setter", "filters": {"property": "permlevel", "doc_type": ["in", ["Timesheet", "Timesheet Detail"]]}}
+2026-07-11 05:35:48,033 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.client.get_count --kwargs {"doctype": "Custom DocPerm", "filters": {"parent": ["in", ["Timesheet", "Project"]]}}
+2026-07-11 05:37:21,458 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase_hours_check.run
+2026-07-11 05:37:38,974 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase_hours_check.run
+2026-07-11 05:37:56,707 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase_hours_check.run
+2026-07-11 05:38:07,538 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.phase1_check.run
+2026-07-11 05:52:52,864 INFO /home/lalit/.local/bin/bench start
+2026-07-11 05:52:53,174 INFO /home/lalit/.local/bin/bench socketio
+2026-07-11 05:52:53,176 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-11 05:52:53,189 INFO /home/lalit/.local/bin/bench watch
+2026-07-11 05:52:53,200 INFO /home/lalit/.local/bin/bench worker
+2026-07-11 05:52:53,206 INFO /home/lalit/.local/bin/bench schedule
+2026-07-11 05:59:00,374 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.client.get_list --kwargs {"doctype": "DocField", "parent": "Work Item", "filters": {"parent": "Work Item", "fieldname": ["in", ["section_break_hours", "functional_estimated_hours", "allocations", "rollup_html"]]}, "fields": ["fieldname", "permlevel", "hidden", "depends_on"], "parent_doctype": "DocType"}
+2026-07-11 05:59:11,864 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-11 05:59:22,098 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-11 05:59:37,937 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-11 06:00:02,015 INFO /home/lalit/.local/bin/bench --verbose --site all backup
+2026-07-11 06:00:08,217 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-11 06:00:20,300 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-11 06:04:48,406 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-11 06:05:13,843 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-11 06:05:54,820 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.tmp_debug.run
+2026-07-11 06:06:03,768 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.tmp_debug.run
+2026-07-11 06:06:24,148 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.tmp_debug.run
+2026-07-11 06:06:41,174 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-11 06:07:03,508 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-11 06:07:11,214 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.tmp_debug.run
+2026-07-11 06:07:27,524 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-11 06:12:40,741 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-11 06:12:50,174 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-11 06:13:00,169 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-11 06:13:22,666 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-12 21:12:23,654 INFO /home/lalit/.local/bin/bench start
+2026-07-12 21:12:23,981 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-12 21:12:23,983 INFO /home/lalit/.local/bin/bench socketio
+2026-07-12 21:12:23,993 INFO /home/lalit/.local/bin/bench schedule
+2026-07-12 21:12:23,995 INFO /home/lalit/.local/bin/bench worker
+2026-07-12 21:12:23,997 INFO /home/lalit/.local/bin/bench watch
+2026-07-12 23:13:33,367 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-12 23:13:59,186 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.db.get_value --args ['Role', 'QA', 'name']
+2026-07-12 23:14:00,122 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.client.get_list --kwargs {'doctype': 'Workflow Transition', 'filters': {'parent': 'Work Item Lifecycle', 'allowed': 'QA'}, 'fields': ['action','state','next_state'], 'parent': 'Workflow'}
+2026-07-12 23:14:16,281 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.client.get_list --kwargs {'doctype': 'DocPerm', 'filters': {'parent': 'Work Item', 'role': 'QA'}, 'fields': ['permlevel','read','write','create'], 'parent': 'DocType'}
+2026-07-12 23:14:17,041 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.db.sql --args ["show columns from `tabWork Item` like 'resolved_on'"]
+2026-07-12 23:14:27,199 INFO /home/lalit/.local/bin/bench --site mysite.in set-config allow_tests true
+2026-07-12 23:14:27,626 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --module sigzen_agile.sigzen_agile.doctype.work_item.test_work_item
+2026-07-12 23:15:30,742 INFO /home/lalit/.local/bin/bench run-tests --help
+2026-07-12 23:15:41,852 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.work_item.test_work_item
+2026-07-12 23:15:54,965 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.work_item.test_work_item
+2026-07-12 23:17:02,486 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.work_item.test_work_item
+2026-07-12 23:17:12,305 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-12 23:17:23,991 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-12 23:17:49,409 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-12 23:19:17,397 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase1_check.run --args []
+2026-07-12 23:19:18,986 INFO /home/lalit/.local/bin/bench --site mysite.in execute permdebug.run
+2026-07-12 23:19:50,595 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-12 23:20:06,134 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-12 23:20:41,631 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-12 23:21:05,591 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-12 23:21:57,896 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-12 23:22:13,592 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase1_check.run
+2026-07-12 23:22:15,262 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase_hours_check.run
+2026-07-12 23:40:26,640 INFO /home/lalit/.local/bin/bench start
+2026-07-12 23:40:26,949 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-12 23:40:26,950 INFO /home/lalit/.local/bin/bench schedule
+2026-07-12 23:40:26,957 INFO /home/lalit/.local/bin/bench socketio
+2026-07-12 23:40:26,972 INFO /home/lalit/.local/bin/bench worker
+2026-07-12 23:40:26,972 INFO /home/lalit/.local/bin/bench watch
+2026-07-13 00:00:02,864 INFO /home/lalit/.local/bin/bench --verbose --site all backup
+2026-07-13 00:12:20,311 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 00:12:32,372 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 00:12:45,679 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-13 00:12:48,494 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-13 00:13:15,119 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 00:13:31,292 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase_hours_check.run
+2026-07-13 00:13:33,994 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase1_check.run
+2026-07-13 00:13:46,972 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 00:33:16,230 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 00:33:40,514 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 00:34:05,734 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 00:34:20,479 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 00:34:32,559 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 00:34:59,900 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.dbg_enforce.run
+2026-07-13 00:38:02,338 INFO /home/lalit/.local/bin/bench start
+2026-07-13 00:38:02,645 INFO /home/lalit/.local/bin/bench watch
+2026-07-13 00:38:02,645 INFO /home/lalit/.local/bin/bench worker
+2026-07-13 00:38:02,663 INFO /home/lalit/.local/bin/bench socketio
+2026-07-13 00:38:02,674 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-13 00:38:02,677 INFO /home/lalit/.local/bin/bench schedule
+2026-07-13 01:02:32,863 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 01:02:45,464 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 01:03:00,314 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-13 01:03:14,795 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-13 01:03:28,535 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-13 01:05:48,069 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 01:05:59,222 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 01:06:16,281 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase_hours_check.run
+2026-07-13 01:06:19,153 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase1_check.run
+2026-07-13 01:06:20,357 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.db.get_value --args ['Report', 'Project Profitability', 'report_type']
+2026-07-13 01:06:38,812 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.hour_request.test_hour_request
+2026-07-13 01:06:41,872 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 01:44:04,782 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 01:45:48,250 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 01:45:50,981 INFO /home/lalit/.local/bin/bench start
+2026-07-13 01:45:51,253 INFO /home/lalit/.local/bin/bench socketio
+2026-07-13 01:45:51,253 INFO /home/lalit/.local/bin/bench watch
+2026-07-13 01:45:51,255 INFO /home/lalit/.local/bin/bench schedule
+2026-07-13 01:45:51,258 INFO /home/lalit/.local/bin/bench worker
+2026-07-13 01:45:51,258 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-13 02:26:48,295 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.db.exists --args ['Role', 'Support Team']
+2026-07-13 02:29:12,258 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 02:29:26,733 INFO /home/lalit/.local/bin/bench build --app sigzen_agile
+2026-07-13 02:29:38,562 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 02:29:55,829 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.client.get_list --kwargs {'doctype':'Custom Field','filters':{'dt':'Issue','fieldname':['in',['billable','work_item','change_request']]},'fields':['fieldname']}
+2026-07-13 02:29:56,620 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.client.get_list --kwargs {'doctype':'Issue Type','fields':['name']}
+2026-07-13 02:29:57,405 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase1_check.run
+2026-07-13 02:29:59,034 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase_hours_check.run
+2026-07-13 03:18:26,889 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 03:18:29,967 INFO /home/lalit/.local/bin/bench start
+2026-07-13 03:18:30,237 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-13 03:18:30,240 INFO /home/lalit/.local/bin/bench schedule
+2026-07-13 03:18:30,251 INFO /home/lalit/.local/bin/bench watch
+2026-07-13 03:18:30,258 INFO /home/lalit/.local/bin/bench socketio
+2026-07-13 03:18:30,259 INFO /home/lalit/.local/bin/bench worker
+2026-07-13 03:38:41,331 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 03:38:53,713 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 03:39:09,314 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.change_request.test_change_request
+2026-07-13 03:39:19,502 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.change_request.test_change_request
+2026-07-13 03:39:30,240 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.change_request.test_change_request
+2026-07-13 03:40:39,861 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 03:40:57,205 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.db.get_value --args ['Dashboard', 'Sigzen Agile', 'name']
+2026-07-13 03:40:58,011 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.client.get_list --kwargs {'doctype':'Number Card','filters':{'is_public':1},'fields':['name'],'limit_page_length':0}
+2026-07-13 03:40:58,840 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase1_check.run
+2026-07-13 03:41:00,413 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase_hours_check.run
+2026-07-13 03:41:03,264 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 03:41:14,650 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --module sigzen_agile.sigzen_agile.doctype.change_request.test_change_request
+2026-07-13 03:42:30,090 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 03:42:32,552 INFO /home/lalit/.local/bin/bench start
+2026-07-13 03:42:32,805 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-13 03:42:32,813 INFO /home/lalit/.local/bin/bench watch
+2026-07-13 03:42:32,813 INFO /home/lalit/.local/bin/bench socketio
+2026-07-13 03:42:32,827 INFO /home/lalit/.local/bin/bench schedule
+2026-07-13 03:42:32,836 INFO /home/lalit/.local/bin/bench worker
+2026-07-13 04:10:06,401 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 04:11:44,188 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 04:11:57,871 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 04:11:58,786 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 04:12:12,946 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 04:12:14,014 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 04:14:07,437 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 04:14:10,422 INFO /home/lalit/.local/bin/bench start
+2026-07-13 04:14:10,689 INFO /home/lalit/.local/bin/bench socketio
+2026-07-13 04:14:10,690 INFO /home/lalit/.local/bin/bench schedule
+2026-07-13 04:14:10,704 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-13 04:14:10,711 INFO /home/lalit/.local/bin/bench watch
+2026-07-13 04:14:10,719 INFO /home/lalit/.local/bin/bench worker
+2026-07-13 04:19:39,475 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 04:19:50,663 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 04:20:06,548 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.db.get_value --args ['Workspace', 'Sigzen Agile', 'public']
+2026-07-13 04:20:07,349 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.client.get_list --kwargs {'doctype':'Kanban Board','fields':['name','reference_doctype'],'limit_page_length':0}
+2026-07-13 04:20:08,096 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase1_check.run
+2026-07-13 04:20:09,635 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase_hours_check.run
+2026-07-13 04:20:12,427 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 04:22:17,294 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 04:22:34,928 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 04:22:41,338 INFO /home/lalit/.local/bin/bench start
+2026-07-13 04:22:41,584 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-13 04:22:41,585 INFO /home/lalit/.local/bin/bench socketio
+2026-07-13 04:22:41,587 INFO /home/lalit/.local/bin/bench schedule
+2026-07-13 04:22:41,604 INFO /home/lalit/.local/bin/bench watch
+2026-07-13 04:22:41,606 INFO /home/lalit/.local/bin/bench worker
+2026-07-13 05:03:52,263 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 05:04:07,018 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 05:04:11,793 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase_hours_check.run
+2026-07-13 05:04:14,619 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.phase1_check.run
+2026-07-13 05:04:28,244 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:04:29,466 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 05:08:53,958 INFO /home/lalit/.local/bin/bench start
+2026-07-13 05:08:54,229 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-13 05:08:54,229 INFO /home/lalit/.local/bin/bench socketio
+2026-07-13 05:08:54,237 INFO /home/lalit/.local/bin/bench watch
+2026-07-13 05:08:54,249 INFO /home/lalit/.local/bin/bench schedule
+2026-07-13 05:08:54,258 INFO /home/lalit/.local/bin/bench worker
+2026-07-13 05:15:47,270 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:16:06,310 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:16:20,270 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:16:34,699 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:17:57,741 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 05:18:10,596 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:18:11,899 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-13 05:18:12,811 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 05:39:16,551 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-13 05:39:43,766 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:40:21,428 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-13 05:40:36,820 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-13 05:41:06,964 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:41:22,215 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:41:52,906 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:42:57,646 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-13 05:43:15,032 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-13 05:43:37,863 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-13 05:44:01,926 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-13 05:45:23,436 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-13 05:46:09,239 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-13 05:46:22,566 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-13 05:46:25,399 INFO /home/lalit/.local/bin/bench --site mysite.in run-tests --skip-before-tests --app sigzen_agile
+2026-07-13 06:00:02,798 INFO /home/lalit/.local/bin/bench --verbose --site all backup
+2026-07-13 21:35:41,925 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 21:36:00,248 INFO /home/lalit/.local/bin/bench start
+2026-07-13 21:36:00,527 INFO /home/lalit/.local/bin/bench socketio
+2026-07-13 21:36:00,528 INFO /home/lalit/.local/bin/bench worker
+2026-07-13 21:36:00,531 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-13 21:36:00,534 INFO /home/lalit/.local/bin/bench watch
+2026-07-13 21:36:00,536 INFO /home/lalit/.local/bin/bench schedule
+2026-07-13 21:36:14,531 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 21:38:17,840 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 21:38:29,256 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 21:38:38,746 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 21:39:59,105 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-13 23:00:31,990 INFO /home/lalit/.local/bin/bench start
+2026-07-13 23:00:32,306 INFO /home/lalit/.local/bin/bench worker
+2026-07-13 23:00:32,312 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-13 23:00:32,312 INFO /home/lalit/.local/bin/bench socketio
+2026-07-13 23:00:32,312 INFO /home/lalit/.local/bin/bench schedule
+2026-07-13 23:00:32,326 INFO /home/lalit/.local/bin/bench watch
+2026-07-14 00:12:38,754 INFO /home/lalit/.local/bin/bench new-site sigzen.jira.in
+2026-07-14 00:12:51,634 INFO /home/lalit/.local/bin/bench new-site sigzen.jira.in
+2026-07-14 00:13:11,370 INFO /home/lalit/.local/bin/bench new-site sigzen.jira.in
+2026-07-14 00:15:56,155 INFO /home/lalit/.local/bin/bench get-app erpnext
+2026-07-14 00:16:49,122 INFO /home/lalit/.local/bin/bench --site sigzen.jira.in install-app erpnext
+2026-07-14 00:20:07,825 INFO /home/lalit/.local/bin/bench status
+2026-07-14 00:21:44,102 INFO /home/lalit/.local/bin/bench -version
+2026-07-14 00:21:48,271 INFO /home/lalit/.local/bin/bench --version
+2026-07-14 00:22:21,563 INFO /home/lalit/.local/bin/bench start
+2026-07-14 00:22:21,952 INFO /home/lalit/.local/bin/bench socketio
+2026-07-14 00:22:21,955 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-14 00:22:21,957 INFO /home/lalit/.local/bin/bench schedule
+2026-07-14 00:22:21,957 INFO /home/lalit/.local/bin/bench watch
+2026-07-14 00:22:21,965 INFO /home/lalit/.local/bin/bench worker
+2026-07-14 00:22:45,973 INFO /home/lalit/.local/bin/bench --site sigzen.jira.in install-app erpnext
+2026-07-14 00:24:04,917 INFO /home/lalit/.local/bin/bench --site sigzen.jira.in install-app sigzen_agile
+2026-07-14 00:26:57,403 INFO /home/lalit/.local/bin/bench use sigzen.jira.in
+2026-07-14 00:31:15,774 INFO /home/lalit/.local/bin/bench --site sigzen.jira.in list-apps
+2026-07-14 00:35:41,053 INFO /home/lalit/.local/bin/bench --site sigzen.jira.in console
+2026-07-14 00:42:36,777 INFO /home/lalit/.local/bin/bench start
+2026-07-14 00:42:37,152 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-14 00:42:37,155 INFO /home/lalit/.local/bin/bench worker
+2026-07-14 00:42:37,164 INFO /home/lalit/.local/bin/bench watch
+2026-07-14 00:42:37,170 INFO /home/lalit/.local/bin/bench socketio
+2026-07-14 00:42:37,184 INFO /home/lalit/.local/bin/bench schedule
+2026-07-14 04:42:16,036 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-14 04:42:44,068 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-14 04:43:12,114 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-14 04:44:31,590 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-14 04:45:48,543 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-14 05:09:01,714 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-14 05:09:25,987 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:09:53,019 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:10:07,997 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:10:25,706 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:10:39,743 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:10:55,190 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:11:06,869 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:11:16,365 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-14 05:11:24,335 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-14 05:12:25,484 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:12:41,322 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:13:09,853 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:13:28,315 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-14 05:13:38,636 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:14:24,003 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-14 05:14:31,154 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:14:51,523 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:15:47,750 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:17:15,432 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:17:39,330 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:18:11,646 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:18:22,533 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:22:22,441 INFO /home/lalit/.local/bin/bench start
+2026-07-14 05:22:24,570 INFO /home/lalit/.local/bin/bench start
+2026-07-14 05:22:36,700 INFO /home/lalit/.local/bin/bench start
+2026-07-14 05:24:38,790 INFO /home/lalit/.local/bin/bench start
+2026-07-14 05:24:39,019 INFO /home/lalit/.local/bin/bench schedule
+2026-07-14 05:24:39,021 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-14 05:24:39,022 INFO /home/lalit/.local/bin/bench socketio
+2026-07-14 05:24:39,023 INFO /home/lalit/.local/bin/bench watch
+2026-07-14 05:24:39,029 INFO /home/lalit/.local/bin/bench worker
+2026-07-14 05:27:04,139 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:27:28,601 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:28:24,496 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:28:43,294 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:29:03,616 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 05:29:19,243 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-14 05:54:12,103 INFO /home/lalit/.local/bin/bench use mysite.in
+2026-07-14 05:54:52,572 INFO /home/lalit/.local/bin/bench start
+2026-07-14 05:54:52,823 INFO /home/lalit/.local/bin/bench worker
+2026-07-14 05:54:52,823 INFO /home/lalit/.local/bin/bench watch
+2026-07-14 05:54:52,824 INFO /home/lalit/.local/bin/bench schedule
+2026-07-14 05:54:52,829 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-14 05:54:52,832 INFO /home/lalit/.local/bin/bench socketio
+2026-07-14 06:00:02,564 INFO /home/lalit/.local/bin/bench --verbose --site all backup
+2026-07-14 06:03:08,441 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:03:20,349 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:08:30,148 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-14 06:08:56,588 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:09:15,421 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:09:39,063 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:10:00,698 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:10:29,082 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:10:46,471 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:11:09,847 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:11:47,899 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:12:06,218 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:12:36,340 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:12:52,906 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:13:18,798 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:13:36,042 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:13:52,220 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:14:22,966 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run --kwargs {}
+2026-07-14 06:14:25,057 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:14:30,864 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:14:53,310 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:15:15,552 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 06:15:32,638 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-14 06:15:41,056 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.checks.uat_check.run
+2026-07-14 21:15:56,890 INFO /home/lalit/.local/bin/bench start
+2026-07-14 21:15:57,170 INFO /home/lalit/.local/bin/bench watch
+2026-07-14 21:15:57,173 INFO /home/lalit/.local/bin/bench socketio
+2026-07-14 21:15:57,174 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-14 21:15:57,178 INFO /home/lalit/.local/bin/bench schedule
+2026-07-14 21:15:57,182 INFO /home/lalit/.local/bin/bench worker
+2026-07-14 22:05:55,119 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-14 22:21:32,475 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-14 22:21:52,293 INFO /home/lalit/.local/bin/bench restart
+2026-07-14 22:21:56,583 INFO /home/lalit/.local/bin/bench start
+2026-07-14 22:21:56,853 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-14 22:21:56,856 INFO /home/lalit/.local/bin/bench watch
+2026-07-14 22:21:56,874 INFO /home/lalit/.local/bin/bench worker
+2026-07-14 22:21:56,877 INFO /home/lalit/.local/bin/bench socketio
+2026-07-14 22:21:56,883 INFO /home/lalit/.local/bin/bench schedule
+2026-07-14 22:25:12,653 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-15 00:00:04,725 INFO /home/lalit/.local/bin/bench --verbose --site all backup
+2026-07-15 00:51:59,946 INFO /home/lalit/.local/bin/bench restart
+2026-07-15 00:52:03,783 INFO /home/lalit/.local/bin/bench start
+2026-07-15 00:52:04,120 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-15 00:52:04,127 INFO /home/lalit/.local/bin/bench watch
+2026-07-15 00:52:04,130 INFO /home/lalit/.local/bin/bench worker
+2026-07-15 00:52:04,133 INFO /home/lalit/.local/bin/bench socketio
+2026-07-15 00:52:04,142 INFO /home/lalit/.local/bin/bench schedule
+2026-07-15 00:59:15,847 INFO /home/lalit/.local/bin/bench --site mysite.in mariadb -e select name, role, permlevel, `read`, `write`, `create`, `delete`, `report` from `tabCustom DocPerm` where parent='Work Item' order by permlevel;
+2026-07-15 00:59:16,190 INFO /home/lalit/.local/bin/bench --site mysite.in mariadb -e select name, role, permlevel, `read`, `write` from `tabDocPerm` where parent='Work Item' and permlevel=2 order by role;
+2026-07-15 00:59:53,847 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.setup.after_install --kwargs {}
+2026-07-15 00:59:55,941 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 01:12:13,051 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-15 01:12:43,834 INFO /home/lalit/.local/bin/bench --site mysite.in execute sigzen_agile.setup.create_work_item_workflow
+2026-07-15 01:12:44,749 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 01:12:55,236 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 01:13:00,974 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 01:13:14,976 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 01:13:25,696 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 01:14:29,180 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 01:14:56,341 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 01:42:08,666 INFO /home/lalit/.local/bin/bench --site mysite.in execute frappe.db.sql --args ['select work_item_type, count(*) from  group by work_item_type']
+2026-07-15 01:42:12,929 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:06:24,297 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-15 02:06:49,345 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:06:59,542 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:07:08,730 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:07:13,602 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:07:19,301 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:07:29,963 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:08:21,447 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:08:37,093 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:08:49,333 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:09:13,172 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-15 02:19:29,316 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-15 02:19:58,386 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:20:08,855 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:20:16,286 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:20:28,886 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:20:41,088 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:21:16,584 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:21:48,500 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:21:58,306 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:22:34,706 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:22:55,950 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:23:11,747 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:23:36,690 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:23:57,395 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:24:16,552 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:26:03,955 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-15 02:26:31,412 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:26:54,420 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:27:26,775 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:27:28,034 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:27:51,929 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:28:24,361 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:28:35,911 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:30:12,038 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-15 02:36:59,745 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-15 02:37:17,402 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:37:30,847 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:38:11,770 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:38:29,457 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:39:18,332 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:39:28,874 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:40:11,097 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:41:26,196 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:41:31,856 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:41:35,575 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-15 02:59:03,580 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-15 02:59:22,941 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 02:59:36,858 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 03:00:04,191 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 03:00:15,508 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 03:00:50,111 INFO /home/lalit/.local/bin/bench --site mysite.in clear-cache
+2026-07-15 03:13:36,565 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-15 03:14:00,347 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 03:14:05,276 INFO /home/lalit/.local/bin/bench --site mysite.in console
+2026-07-15 03:17:35,345 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-15 03:17:43,815 INFO /home/lalit/.local/bin/bench start
+2026-07-15 03:17:44,078 INFO /home/lalit/.local/bin/bench socketio
+2026-07-15 03:17:44,078 INFO /home/lalit/.local/bin/bench watch
+2026-07-15 03:17:44,079 INFO /home/lalit/.local/bin/bench schedule
+2026-07-15 03:17:44,083 INFO /home/lalit/.local/bin/bench worker
+2026-07-15 03:17:44,083 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-15 03:17:48,973 INFO /home/lalit/.local/bin/bench --site mysite.in migrate
+2026-07-15 03:18:11,066 INFO /home/lalit/.local/bin/bench restart
+2026-07-15 03:18:13,077 INFO /home/lalit/.local/bin/bench start
+2026-07-15 03:18:13,297 INFO /home/lalit/.local/bin/bench socketio
+2026-07-15 03:18:13,297 INFO /home/lalit/.local/bin/bench serve --port 8000
+2026-07-15 03:18:13,298 INFO /home/lalit/.local/bin/bench watch
+2026-07-15 03:18:13,334 INFO /home/lalit/.local/bin/bench worker
+2026-07-15 03:18:13,334 INFO /home/lalit/.local/bin/bench schedule

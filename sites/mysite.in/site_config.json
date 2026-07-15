@@ -1,0 +1,14 @@
+{
+ "allow_tests": true,
+ "db_name": "_51e1359640926115",
+ "db_password": "kYkL2UWHjcUmcjZx",
+ "db_type": "mariadb",
+ "db_user": "_51e1359640926115",
+ "developer_mode": 1,
+ "installed_apps": [
+  "frappe",
+  "erpnext",
+  "sigzen_agile"
+ ],
+ "server_script_enabled": true
+}

@@ -1,0 +1,1389 @@
+2026-07-09 06:08:49,390 INFO ipython === bench console session ===
+2026-07-09 06:08:49,390 INFO ipython """Phase 0 spikes. Throwaway. Proves Kanban Board works with a custom-app doctype.
+
+Spike 1: drag-drop persists the Select field for a sigzen_agile doctype.
+Spike 2: a two-condition saved filter (project + sprint) round-trips and is honoured on display.
+"""
+2026-07-09 06:08:49,391 INFO ipython import json
+2026-07-09 06:08:49,391 INFO ipython import frappe
+2026-07-09 06:08:49,391 INFO ipython from frappe.desk.doctype.kanban_board.kanban_board import (
+	quick_kanban_board,
+	update_order_for_single_card,
+)
+2026-07-09 06:08:49,391 INFO ipython frappe.set_user("Administrator")
+2026-07-09 06:08:49,391 INFO ipython OUT = []
+2026-07-09 06:08:49,391 INFO ipython def say(tag, ok, msg):
+	OUT.append(("PASS" if ok else "FAIL", tag, msg))
+2026-07-09 06:08:49,391 INFO ipython # ---------------------------------------------------------------- teardown of any prior run
+2026-07-09 06:08:49,391 INFO ipython for dt, nm in [("Kanban Board", "Spike Board")]:
+	if frappe.db.exists(dt, nm):
+		frappe.delete_doc(dt, nm, force=True)
+if frappe.db.exists("DocType", "Spike Card"):
+	frappe.delete_doc("DocType", "Spike Card", force=True)
+frappe.db.commit()
+2026-07-09 06:08:49,391 INFO ipython # ---------------------------------------------------------------- fixture: throwaway doctype
+2026-07-09 06:08:49,391 INFO ipython dt = frappe.get_doc(
+	{
+		"doctype": "DocType",
+		"name": "Spike Card",
+		"module": "Sigzen Agile",
+		"custom": 0,
+		"autoname": "hash",
+		"fields": [
+			{"fieldname": "subject", "fieldtype": "Data", "label": "Subject", "reqd": 1},
+			{
+				"fieldname": "status",
+				"fieldtype": "Select",
+				"label": "Status",
+				"options": "To Do\nIn Progress\nDone",
+				"default": "To Do",
+			},
+			{"fieldname": "project", "fieldtype": "Link", "label": "Project", "options": "Project"},
+			{"fieldname": "sprint", "fieldtype": "Data", "label": "Sprint"},
+		],
+		"permissions": [{"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}],
+	}
+)
+2026-07-09 06:08:49,391 INFO ipython dt.insert(ignore_permissions=True)
+2026-07-09 06:08:49,391 INFO ipython say("doctype-create", frappe.db.exists("DocType", "Spike Card"), "custom-app doctype 'Spike Card' created in module Sigzen Agile")
+2026-07-09 06:08:49,391 INFO ipython # two projects so the project filter has something to exclude
+2026-07-09 06:08:49,391 INFO ipython projects = []
+2026-07-09 06:08:49,391 INFO ipython for pname in ("SPIKE-A", "SPIKE-B"):
+	if not frappe.db.exists("Project", {"project_name": pname}):
+		p = frappe.get_doc({"doctype": "Project", "project_name": pname, "status": "Open"}).insert(
+			ignore_permissions=True
+		)
+	else:
+		p = frappe.get_doc("Project", {"project_name": pname})
+	projects.append(p.name)
+PA, PB = projects
+2026-07-09 06:08:49,391 INFO ipython # 4 cards: only card1 matches BOTH project=PA and sprint=S1
+2026-07-09 06:08:49,391 INFO ipython cards = {}
+2026-07-09 06:08:49,391 INFO ipython for key, proj, sprint, status in [
+	("match", PA, "S1", "To Do"),
+	("wrong_sprint", PA, "S2", "To Do"),
+	("wrong_project", PB, "S1", "To Do"),
+	("wrong_both", PB, "S2", "To Do"),
+]:
+	c = frappe.get_doc(
+		{"doctype": "Spike Card", "subject": key, "project": proj, "sprint": sprint, "status": status}
+	).insert(ignore_permissions=True)
+	cards[key] = c.name
+frappe.db.commit()
+2026-07-09 06:08:49,391 INFO ipython # ---------------------------------------------------------------- board with a TWO-condition filter
+2026-07-09 06:08:49,391 INFO ipython board = quick_kanban_board("Spike Card", "Spike Board", "status")
+2026-07-09 06:08:49,391 INFO ipython board.filters = json.dumps(
+	[["Spike Card", "project", "=", PA], ["Spike Card", "sprint", "=", "S1"]]
+)
+2026-07-09 06:08:49,391 INFO ipython board.save(ignore_permissions=True)
+2026-07-09 06:08:49,391 INFO ipython frappe.db.commit()
+2026-07-09 06:08:49,391 INFO ipython cols = [c.column_name for c in board.columns]
+2026-07-09 06:08:49,391 INFO ipython say("board-columns", cols == ["To Do", "In Progress", "Done"], f"columns auto-derived from Select options: {cols}")
+2026-07-09 06:08:49,391 INFO ipython # ---------------------------------------------------------------- SPIKE 1: drag-drop persists the field
+2026-07-09 06:08:49,391 INFO ipython # This is exactly what the board UI calls on a card drop.
+2026-07-09 06:08:49,391 INFO ipython update_order_for_single_card(
+	board_name="Spike Board",
+	docname=cards["match"],
+	from_colname="To Do",
+	to_colname="In Progress",
+	old_index=0,
+	new_index=0,
+)
+2026-07-09 06:08:49,391 INFO ipython frappe.db.commit()
+2026-07-09 06:08:49,391 INFO ipython new_status = frappe.db.get_value("Spike Card", cards["match"], "status")
+2026-07-09 06:08:49,392 INFO ipython say("spike1-drag-drop", new_status == "In Progress", f"update_order_for_single_card persisted status = {new_status!r}")
+2026-07-09 06:08:49,392 INFO ipython # ---------------------------------------------------------------- SPIKE 2a: filters survive a reload
+2026-07-09 06:08:49,392 INFO ipython reloaded = frappe.get_doc("Kanban Board", "Spike Board")
+2026-07-09 06:08:49,392 INFO ipython persisted = json.loads(reloaded.filters)
+2026-07-09 06:08:49,392 INFO ipython say(
+	"spike2-filter-roundtrip",
+	persisted == [["Spike Card", "project", "=", PA], ["Spike Card", "sprint", "=", "S1"]],
+	f"both filter conditions survived reload: {persisted}",
+)
+2026-07-09 06:08:49,392 INFO ipython # ---------------------------------------------------------------- SPIKE 2b: display honours BOTH filters
+2026-07-09 06:08:49,392 INFO ipython # kanban_view.js:154-156 sets this.filters = board.filters_array, then ListView get_list applies them.
+2026-07-09 06:08:49,392 INFO ipython visible = frappe.get_list("Spike Card", filters=persisted, pluck="name", ignore_permissions=True)
+2026-07-09 06:08:49,392 INFO ipython say(
+	"spike2-display-filter",
+	visible == [cards["match"]],
+	f"get_list with the saved 2-condition filter returns exactly the matching card ({len(visible)} of 4)",
+)
+2026-07-09 06:08:49,392 INFO ipython # ---------------------------------------------------------------- known limitation: get_order_for_column takes filters[0] only
+2026-07-09 06:08:49,392 INFO ipython # kanban_board.py:222-227 -> filters.append(parsed_filters[0]). Column order is seeded with
+2026-07-09 06:08:49,392 INFO ipython # only the FIRST condition. Harmless (display re-filters) but worth knowing.
+2026-07-09 06:08:49,392 INFO ipython todo_col = next(c for c in reloaded.columns if c.column_name == "To Do")
+2026-07-09 06:08:49,392 INFO ipython seeded = json.loads(todo_col.order or "[]")
+2026-07-09 06:08:49,392 INFO ipython leaked = [k for k, v in cards.items() if v in seeded and k == "wrong_sprint"]
+2026-07-09 06:08:49,392 INFO ipython say(
+	"known-limitation",
+	True,
+	f"get_order_for_column seeded 'To Do' with {len(seeded)} card(s); sprint-mismatched card leaked into order: {bool(leaked)} "
+	f"(cosmetic only — display filter excludes it)",
+)
+2026-07-09 06:08:49,392 INFO ipython # ---------------------------------------------------------------- report
+2026-07-09 06:08:49,392 INFO ipython print("\n" + "=" * 78)
+2026-07-09 06:08:49,392 INFO ipython for status, tag, msg in OUT:
+	print(f"[{status}] {tag:24} {msg}")
+print("=" * 78)
+2026-07-09 06:08:49,392 INFO ipython failed = [o for o in OUT if o[0] == "FAIL"]
+2026-07-09 06:08:49,392 INFO ipython print(f"\n{len(OUT) - len(failed)}/{len(OUT)} checks passed")
+2026-07-09 06:08:49,392 INFO ipython # ---------------------------------------------------------------- teardown
+2026-07-09 06:08:49,392 INFO ipython frappe.delete_doc("Kanban Board", "Spike Board", force=True)
+2026-07-09 06:08:49,392 INFO ipython for name in cards.values():
+	frappe.delete_doc("Spike Card", name, force=True)
+frappe.delete_doc("DocType", "Spike Card", force=True)
+2026-07-09 06:08:49,392 INFO ipython for pname in ("SPIKE-A", "SPIKE-B"):
+	if frappe.db.exists("Project", {"project_name": pname}):
+		frappe.delete_doc("Project", frappe.db.get_value("Project", {"project_name": pname}), force=True)
+frappe.db.commit()
+2026-07-09 06:08:49,392 INFO ipython print("teardown complete — spike artefacts removed")
+2026-07-09 06:08:49,392 INFO ipython === session end ===
+2026-07-09 06:09:11,824 INFO ipython === bench console session ===
+2026-07-09 06:09:11,824 INFO ipython """Phase 0 spikes. Throwaway. Proves Kanban Board works with a custom-app doctype.
+
+Spike 1: drag-drop persists the Select field for a sigzen_agile doctype.
+Spike 2: a two-condition saved filter (project + sprint) round-trips and is honoured on display.
+"""
+2026-07-09 06:09:11,824 INFO ipython import json
+2026-07-09 06:09:11,824 INFO ipython import frappe
+2026-07-09 06:09:11,824 INFO ipython from frappe.desk.doctype.kanban_board.kanban_board import (
+	quick_kanban_board,
+	update_order_for_single_card,
+)
+2026-07-09 06:09:11,824 INFO ipython frappe.set_user("Administrator")
+2026-07-09 06:09:11,824 INFO ipython OUT = []
+2026-07-09 06:09:11,824 INFO ipython def say(tag, ok, msg):
+	OUT.append(("PASS" if ok else "FAIL", tag, msg))
+2026-07-09 06:09:11,824 INFO ipython # ---------------------------------------------------------------- teardown of any prior run
+2026-07-09 06:09:11,824 INFO ipython for dt, nm in [("Kanban Board", "Spike Board")]:
+	if frappe.db.exists(dt, nm):
+		frappe.delete_doc(dt, nm, force=True)
+if frappe.db.exists("DocType", "Spike Card"):
+	frappe.delete_doc("DocType", "Spike Card", force=True)
+frappe.db.commit()
+2026-07-09 06:09:11,824 INFO ipython # ---------------------------------------------------------------- fixture: throwaway doctype
+2026-07-09 06:09:11,824 INFO ipython dt = frappe.get_doc(
+	{
+		"doctype": "DocType",
+		"name": "Spike Card",
+		"module": "Sigzen Agile",
+		"custom": 0,
+		"autoname": "hash",
+		"fields": [
+			{"fieldname": "subject", "fieldtype": "Data", "label": "Subject", "reqd": 1},
+			{
+				"fieldname": "status",
+				"fieldtype": "Select",
+				"label": "Status",
+				"options": "To Do\nIn Progress\nDone",
+				"default": "To Do",
+			},
+			{"fieldname": "project", "fieldtype": "Link", "label": "Project", "options": "Project"},
+			{"fieldname": "sprint", "fieldtype": "Data", "label": "Sprint"},
+		],
+		"permissions": [{"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}],
+	}
+)
+2026-07-09 06:09:11,824 INFO ipython dt.insert(ignore_permissions=True)
+2026-07-09 06:09:11,824 INFO ipython say("doctype-create", frappe.db.exists("DocType", "Spike Card"), "custom-app doctype 'Spike Card' created in module Sigzen Agile")
+2026-07-09 06:09:11,824 INFO ipython # two projects so the project filter has something to exclude
+2026-07-09 06:09:11,824 INFO ipython projects = []
+2026-07-09 06:09:11,824 INFO ipython for pname in ("SPIKE-A", "SPIKE-B"):
+	if not frappe.db.exists("Project", {"project_name": pname}):
+		p = frappe.get_doc({"doctype": "Project", "project_name": pname, "status": "Open"}).insert(
+			ignore_permissions=True
+		)
+	else:
+		p = frappe.get_doc("Project", {"project_name": pname})
+	projects.append(p.name)
+PA, PB = projects
+2026-07-09 06:09:11,824 INFO ipython # 4 cards: only card1 matches BOTH project=PA and sprint=S1
+2026-07-09 06:09:11,824 INFO ipython cards = {}
+2026-07-09 06:09:11,824 INFO ipython for key, proj, sprint, status in [
+	("match", PA, "S1", "To Do"),
+	("wrong_sprint", PA, "S2", "To Do"),
+	("wrong_project", PB, "S1", "To Do"),
+	("wrong_both", PB, "S2", "To Do"),
+]:
+	c = frappe.get_doc(
+		{"doctype": "Spike Card", "subject": key, "project": proj, "sprint": sprint, "status": status}
+	).insert(ignore_permissions=True)
+	cards[key] = c.name
+frappe.db.commit()
+2026-07-09 06:09:11,825 INFO ipython # ---------------------------------------------------------------- board with a TWO-condition filter
+2026-07-09 06:09:11,825 INFO ipython board = quick_kanban_board("Spike Card", "Spike Board", "status")
+2026-07-09 06:09:11,825 INFO ipython board.filters = json.dumps(
+	[["Spike Card", "project", "=", PA], ["Spike Card", "sprint", "=", "S1"]]
+)
+2026-07-09 06:09:11,825 INFO ipython board.save(ignore_permissions=True)
+2026-07-09 06:09:11,825 INFO ipython frappe.db.commit()
+2026-07-09 06:09:11,825 INFO ipython cols = [c.column_name for c in board.columns]
+2026-07-09 06:09:11,825 INFO ipython say("board-columns", cols == ["To Do", "In Progress", "Done"], f"columns auto-derived from Select options: {cols}")
+2026-07-09 06:09:11,825 INFO ipython # ---------------------------------------------------------------- SPIKE 1: drag-drop persists the field
+2026-07-09 06:09:11,825 INFO ipython # This is exactly what the board UI calls on a card drop.
+2026-07-09 06:09:11,825 INFO ipython update_order_for_single_card(
+	board_name="Spike Board",
+	docname=cards["match"],
+	from_colname="To Do",
+	to_colname="In Progress",
+	old_index=0,
+	new_index=0,
+)
+2026-07-09 06:09:11,825 INFO ipython frappe.db.commit()
+2026-07-09 06:09:11,825 INFO ipython new_status = frappe.db.get_value("Spike Card", cards["match"], "status")
+2026-07-09 06:09:11,825 INFO ipython say("spike1-drag-drop", new_status == "In Progress", f"update_order_for_single_card persisted status = {new_status!r}")
+2026-07-09 06:09:11,825 INFO ipython # ---------------------------------------------------------------- SPIKE 2a: filters survive a reload
+2026-07-09 06:09:11,825 INFO ipython reloaded = frappe.get_doc("Kanban Board", "Spike Board")
+2026-07-09 06:09:11,825 INFO ipython persisted = json.loads(reloaded.filters)
+2026-07-09 06:09:11,825 INFO ipython say(
+	"spike2-filter-roundtrip",
+	persisted == [["Spike Card", "project", "=", PA], ["Spike Card", "sprint", "=", "S1"]],
+	f"both filter conditions survived reload: {persisted}",
+)
+2026-07-09 06:09:11,825 INFO ipython # ---------------------------------------------------------------- SPIKE 2b: display honours BOTH filters
+2026-07-09 06:09:11,825 INFO ipython # kanban_view.js:154-156 sets this.filters = board.filters_array, then ListView get_list applies them.
+2026-07-09 06:09:11,825 INFO ipython visible = frappe.get_list("Spike Card", filters=persisted, pluck="name", ignore_permissions=True)
+2026-07-09 06:09:11,825 INFO ipython say(
+	"spike2-display-filter",
+	visible == [cards["match"]],
+	f"get_list with the saved 2-condition filter returns exactly the matching card ({len(visible)} of 4)",
+)
+2026-07-09 06:09:11,825 INFO ipython # ---------------------------------------------------------------- known limitation: get_order_for_column takes filters[0] only
+2026-07-09 06:09:11,825 INFO ipython # kanban_board.py:222-227 -> filters.append(parsed_filters[0]). Column order is seeded with
+2026-07-09 06:09:11,825 INFO ipython # only the FIRST condition. Harmless (display re-filters) but worth knowing.
+2026-07-09 06:09:11,825 INFO ipython todo_col = next(c for c in reloaded.columns if c.column_name == "To Do")
+2026-07-09 06:09:11,825 INFO ipython seeded = json.loads(todo_col.order or "[]")
+2026-07-09 06:09:11,825 INFO ipython leaked = [k for k, v in cards.items() if v in seeded and k == "wrong_sprint"]
+2026-07-09 06:09:11,825 INFO ipython say(
+	"known-limitation",
+	True,
+	f"get_order_for_column seeded 'To Do' with {len(seeded)} card(s); sprint-mismatched card leaked into order: {bool(leaked)} "
+	f"(cosmetic only — display filter excludes it)",
+)
+2026-07-09 06:09:11,825 INFO ipython # ---------------------------------------------------------------- report
+2026-07-09 06:09:11,825 INFO ipython print("\n" + "=" * 78)
+2026-07-09 06:09:11,825 INFO ipython for status, tag, msg in OUT:
+	print(f"[{status}] {tag:24} {msg}")
+print("=" * 78)
+2026-07-09 06:09:11,825 INFO ipython failed = [o for o in OUT if o[0] == "FAIL"]
+2026-07-09 06:09:11,825 INFO ipython print(f"\n{len(OUT) - len(failed)}/{len(OUT)} checks passed")
+2026-07-09 06:09:11,825 INFO ipython # ---------------------------------------------------------------- teardown
+2026-07-09 06:09:11,825 INFO ipython frappe.delete_doc("Kanban Board", "Spike Board", force=True)
+2026-07-09 06:09:11,825 INFO ipython for name in cards.values():
+	frappe.delete_doc("Spike Card", name, force=True)
+frappe.delete_doc("DocType", "Spike Card", force=True)
+2026-07-09 06:09:11,825 INFO ipython for pname in ("SPIKE-A", "SPIKE-B"):
+	if frappe.db.exists("Project", {"project_name": pname}):
+		frappe.delete_doc("Project", frappe.db.get_value("Project", {"project_name": pname}), force=True)
+frappe.db.commit()
+2026-07-09 06:09:11,825 INFO ipython print("teardown complete — spike artefacts removed")
+2026-07-09 06:09:11,825 INFO ipython === session end ===
+2026-07-10 05:55:52,752 INFO ipython === bench console session ===
+2026-07-10 05:55:52,753 INFO ipython import frappe, json
+2026-07-10 05:55:52,753 INFO ipython from frappe.desk.search import search_widget
+2026-07-10 05:55:52,753 INFO ipython frappe.set_user("Administrator")
+2026-07-10 05:55:52,753 INFO ipython proj = frappe.db.get_value("Project", {}, "name")
+2026-07-10 05:55:52,753 INFO ipython key = frappe.db.get_value("Project", proj, "project_key")
+2026-07-10 05:55:52,753 INFO ipython print("project:", proj, "key:", key)
+2026-07-10 05:55:52,753 INFO ipython # does an Epic even exist on this project?
+2026-07-10 05:55:52,753 INFO ipython for lvl in ("1", "0", "-1"):
+    types = frappe.get_all("Work Item Type", filters={"hierarchy_level": lvl}, pluck="name")
+    cnt = frappe.db.count("Work Item", {"project": proj, "work_item_type": ("in", types)}) if types else 0
+    print(f"  level {lvl:>2}: types={types} existing work items on this project={cnt}")
+2026-07-10 05:55:52,753 INFO ipython print("\n--- search_widget, the exact path the Link control calls ---")
+2026-07-10 05:55:52,753 INFO ipython for t in ("Story", "Task", "Sub-task", "Epic"):
+    try:
+        rows = search_widget(
+            doctype="Work Item",
+            txt="",
+            query="sigzen_agile.sigzen_agile.doctype.work_item.work_item.parent_type_query",
+            searchfield="name",
+            start=0,
+            page_length=10,
+            filters=json.dumps({"work_item_type": t, "project": proj, "self": "new-work-item-abc"}),
+        )
+        print(f"  {t:<9} -> {rows}")
+    except Exception as e:
+        print(f"  {t:<9} -> ERROR {type(e).__name__}: {e}")
+2026-07-10 05:55:52,753 INFO ipython print("\n--- quick entry ---")
+2026-07-10 05:55:52,753 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-10 05:55:52,753 INFO ipython print("  quick_entry flag on doctype:", meta.quick_entry)
+2026-07-10 05:55:52,753 INFO ipython print("  mandatory fields:", [f.fieldname for f in meta.fields if f.reqd])
+2026-07-10 05:55:52,753 INFO ipython print("  allow_in_quick_entry:", [f.fieldname for f in meta.fields if f.allow_in_quick_entry])
+2026-07-10 05:55:52,753 INFO ipython === session end ===
+2026-07-10 05:56:07,468 INFO ipython === bench console session ===
+2026-07-10 05:56:07,468 INFO ipython import frappe, json
+2026-07-10 05:56:07,468 INFO ipython from frappe.desk.search import search_widget
+2026-07-10 05:56:07,468 INFO ipython frappe.set_user("Administrator")
+2026-07-10 05:56:07,468 INFO ipython proj = frappe.db.get_value("Project", {}, "name")
+2026-07-10 05:56:07,468 INFO ipython key = frappe.db.get_value("Project", proj, "project_key")
+2026-07-10 05:56:07,468 INFO ipython print("project:", proj, "key:", key)
+2026-07-10 05:56:07,468 INFO ipython # does an Epic even exist on this project?
+2026-07-10 05:56:07,468 INFO ipython for lvl in ("1", "0", "-1"):
+    types = frappe.get_all("Work Item Type", filters={"hierarchy_level": lvl}, pluck="name")
+    cnt = frappe.db.count("Work Item", {"project": proj, "work_item_type": ("in", types)}) if types else 0
+    print(f"  level {lvl:>2}: types={types} existing work items on this project={cnt}")
+2026-07-10 05:56:07,468 INFO ipython print("\n--- search_widget, the exact path the Link control calls ---")
+2026-07-10 05:56:07,468 INFO ipython for t in ("Story", "Task", "Sub-task", "Epic"):
+    try:
+        rows = search_widget(
+            doctype="Work Item",
+            txt="",
+            query="sigzen_agile.sigzen_agile.doctype.work_item.work_item.parent_type_query",
+            searchfield="name",
+            start=0,
+            page_length=10,
+            filters=json.dumps({"work_item_type": t, "project": proj, "self": "new-work-item-abc"}),
+        )
+        print(f"  {t:<9} -> {rows}")
+    except Exception as e:
+        print(f"  {t:<9} -> ERROR {type(e).__name__}: {e}")
+2026-07-10 05:56:07,468 INFO ipython print("\n--- quick entry ---")
+2026-07-10 05:56:07,468 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-10 05:56:07,468 INFO ipython print("  quick_entry flag on doctype:", meta.quick_entry)
+2026-07-10 05:56:07,468 INFO ipython print("  mandatory fields:", [f.fieldname for f in meta.fields if f.reqd])
+2026-07-10 05:56:07,468 INFO ipython print("  allow_in_quick_entry:", [f.fieldname for f in meta.fields if f.allow_in_quick_entry])
+2026-07-10 05:56:07,468 INFO ipython === session end ===
+2026-07-10 05:56:16,857 INFO ipython === bench console session ===
+2026-07-10 05:56:16,857 INFO ipython import frappe, json
+2026-07-10 05:56:16,857 INFO ipython from frappe.desk.search import search_widget
+2026-07-10 05:56:16,857 INFO ipython frappe.set_user("Administrator")
+2026-07-10 05:56:16,857 INFO ipython proj = frappe.db.get_value("Project", {}, "name")
+2026-07-10 05:56:16,857 INFO ipython key = frappe.db.get_value("Project", proj, "project_key")
+2026-07-10 05:56:16,857 INFO ipython print("project:", proj, "key:", key)
+2026-07-10 05:56:16,857 INFO ipython # does an Epic even exist on this project?
+2026-07-10 05:56:16,857 INFO ipython for lvl in ("1", "0", "-1"):
+    types = frappe.get_all("Work Item Type", filters={"hierarchy_level": lvl}, pluck="name")
+    cnt = frappe.db.count("Work Item", {"project": proj, "work_item_type": ("in", types)}) if types else 0
+    print(f"  level {lvl:>2}: types={types} existing work items on this project={cnt}")
+2026-07-10 05:56:16,857 INFO ipython print("\n--- search_widget, the exact path the Link control calls ---")
+2026-07-10 05:56:16,857 INFO ipython for t in ("Story", "Task", "Sub-task", "Epic"):
+    try:
+        rows = search_widget(
+            doctype="Work Item",
+            txt="",
+            query="sigzen_agile.sigzen_agile.doctype.work_item.work_item.parent_type_query",
+            searchfield="name",
+            start=0,
+            page_length=10,
+            filters=json.dumps({"work_item_type": t, "project": proj, "self": "new-work-item-abc"}),
+        )
+        print(f"  {t:<9} -> {rows}")
+    except Exception as e:
+        print(f"  {t:<9} -> ERROR {type(e).__name__}: {e}")
+2026-07-10 05:56:16,857 INFO ipython print("\n--- quick entry ---")
+2026-07-10 05:56:16,857 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-10 05:56:16,857 INFO ipython print("  quick_entry flag on doctype:", meta.quick_entry)
+2026-07-10 05:56:16,857 INFO ipython print("  mandatory fields:", [f.fieldname for f in meta.fields if f.reqd])
+2026-07-10 05:56:16,857 INFO ipython print("  allow_in_quick_entry:", [f.fieldname for f in meta.fields if f.allow_in_quick_entry])
+2026-07-10 05:56:16,857 INFO ipython === session end ===
+2026-07-10 06:00:51,889 INFO ipython === bench console session ===
+2026-07-10 06:00:51,889 INFO ipython import frappe
+2026-07-10 06:00:51,889 INFO ipython from frappe.utils import cint
+2026-07-10 06:00:51,889 INFO ipython lvl = {r.name: cint(r.hierarchy_level) for r in frappe.get_all("Work Item Type", fields=["name","hierarchy_level"])}
+2026-07-10 06:00:51,889 INFO ipython bad = []
+2026-07-10 06:00:51,889 INFO ipython for wi in frappe.get_all("Work Item", fields=["name","subject","work_item_type","parent_work_item"]):
+    if not wi.parent_work_item:
+        continue
+    pt = frappe.db.get_value("Work Item", wi.parent_work_item, "work_item_type")
+    if lvl.get(pt, 0) != lvl.get(wi.work_item_type, 0) + 1:
+        bad.append((wi.name, wi.work_item_type, "under", wi.parent_work_item, pt))
+2026-07-10 06:00:51,889 INFO ipython print(f"total work items: {frappe.db.count('Work Item')}")
+2026-07-10 06:00:51,889 INFO ipython print(f"now-illegal parent links: {len(bad)}")
+2026-07-10 06:00:51,889 INFO ipython === session end ===
+2026-07-10 06:00:57,838 INFO ipython === bench console session ===
+2026-07-10 06:00:57,838 INFO ipython import frappe
+2026-07-10 06:00:57,838 INFO ipython from frappe.utils import cint
+2026-07-10 06:00:57,838 INFO ipython lvl = {r.name: cint(r.hierarchy_level) for r in frappe.get_all("Work Item Type", fields=["name","hierarchy_level"])}
+2026-07-10 06:00:57,838 INFO ipython bad = []
+2026-07-10 06:00:57,838 INFO ipython for wi in frappe.get_all("Work Item", fields=["name","subject","work_item_type","parent_work_item"]):
+    if not wi.parent_work_item:
+        continue
+    pt = frappe.db.get_value("Work Item", wi.parent_work_item, "work_item_type")
+    if lvl.get(pt, 0) != lvl.get(wi.work_item_type, 0) + 1:
+        bad.append((wi.name, wi.work_item_type, "under", wi.parent_work_item, pt))
+2026-07-10 06:00:57,838 INFO ipython print(f"total work items: {frappe.db.count('Work Item')}")
+2026-07-10 06:00:57,838 INFO ipython print(f"now-illegal parent links: {len(bad)}")
+2026-07-10 06:00:57,838 INFO ipython === session end ===
+2026-07-10 06:01:06,220 INFO ipython === bench console session ===
+2026-07-10 06:01:06,220 INFO ipython import frappe
+2026-07-10 06:01:06,220 INFO ipython from frappe.utils import cint
+2026-07-10 06:01:06,220 INFO ipython lvl = {r.name: cint(r.hierarchy_level) for r in frappe.get_all("Work Item Type", fields=["name","hierarchy_level"])}
+2026-07-10 06:01:06,220 INFO ipython === session end ===
+2026-07-10 06:01:17,398 INFO ipython === bench console session ===
+2026-07-10 06:01:17,398 INFO ipython import frappe
+2026-07-10 06:01:17,398 INFO ipython from frappe.utils import cint
+2026-07-10 06:01:17,398 INFO ipython lvl = {r.name: cint(r.hierarchy_level) for r in frappe.get_all("Work Item Type", fields=["name","hierarchy_level"])}
+2026-07-10 06:01:17,398 INFO ipython out = []
+2026-07-10 06:01:17,398 INFO ipython for wi in frappe.get_all("Work Item", fields=["name","subject","work_item_type","parent_work_item"]):
+    if wi.parent_work_item:
+        pt = frappe.db.get_value("Work Item", wi.parent_work_item, "work_item_type")
+        if lvl.get(pt,0) != lvl.get(wi.work_item_type,0)+1:
+            out.append(f"BAD|{wi.name}|{wi.work_item_type}|lvl{lvl.get(wi.work_item_type)}|parent={wi.parent_work_item}|{pt}|lvl{lvl.get(pt)}|{wi.subject}")
+frappe.log = None
+2026-07-10 06:01:17,398 INFO ipython === session end ===
+2026-07-10 23:31:04,008 INFO ipython === bench console session ===
+2026-07-10 23:31:04,009 INFO ipython frappe.set_user("scrum.master@example.com")
+2026-07-10 23:31:04,009 INFO ipython frappe.has_permission("Kanban Board", "read")
+2026-07-10 23:31:04,009 INFO ipython === session end ===
+2026-07-11 05:59:12,427 INFO ipython === bench console session ===
+2026-07-11 05:59:12,427 INFO ipython import frappe
+2026-07-11 05:59:12,427 INFO ipython m = frappe.get_meta("Work Item")
+2026-07-11 05:59:12,427 INFO ipython === session end ===
+2026-07-11 05:59:22,528 INFO ipython === bench console session ===
+2026-07-11 05:59:22,528 INFO ipython import frappe; m = frappe.get_meta("Work Item"); [print(f, "->", (lambda df: "MISSING" if not df else f"permlevel={df.permlevel} hidden={df.hidden} collapsible={df.collapsible} depends_on={df.depends_on!r}")(m.get_field(f))) for f in ("section_break_hours","functional_estimated_hours","development_estimated_hours","rollup_html","allocations")]
+2026-07-11 05:59:22,528 INFO ipython === session end ===
+2026-07-11 06:04:49,095 INFO ipython === bench console session ===
+2026-07-11 06:04:49,096 INFO ipython import frappe; ss = frappe.db.sql("select user, lastupdate from tabSessions order by lastupdate desc limit 5"); print(ss); [print(u, "->", sorted(set(frappe.get_roles(u)) & {"System Manager","Scrum Master","Product Owner","Developer","QA"})) for u, _ in ss]
+2026-07-11 06:04:49,096 INFO ipython === session end ===
+2026-07-11 06:05:14,624 INFO ipython === bench console session ===
+2026-07-11 06:05:14,624 INFO ipython import frappe; frappe.set_user("po@gmail.com"); from frappe.desk.form.load import getdoctype; getdoctype("Work Item"); wi = [d for d in frappe.response.docs if d.get("name") == "Work Item"][0]; fields = {f["fieldname"] for f in wi["fields"]}; print("has_hours_fields:", {"section_break_hours","functional_estimated_hours","allocations"} <= fields); print("perm_rows:", [(p.get("role"), p.get("permlevel"), p.get("read"), p.get("write")) for p in wi["permissions"] if p.get("permlevel")])
+2026-07-11 06:05:14,624 INFO ipython === session end ===
+2026-07-11 06:06:41,567 INFO ipython === bench console session ===
+2026-07-11 06:06:41,567 INFO ipython import frappe; print("DocPerm:", frappe.db.sql("select role, permlevel, `read`, `write` from tabDocPerm where parent=%s order by permlevel", "Work Item")); print("CustomDocPerm:", frappe.db.sql("select role, permlevel, `read`, `write` from `tabCustom DocPerm` where parent=%s order by permlevel", "Work Item"))
+2026-07-11 06:06:41,567 INFO ipython === session end ===
+2026-07-11 06:07:04,246 INFO ipython === bench console session ===
+2026-07-11 06:07:04,246 INFO ipython import frappe; frappe.db.delete("Custom DocPerm", {"parent": "Work Item"}); frappe.db.commit(); frappe.clear_cache(doctype="Work Item"); print("deleted, remaining:", frappe.db.count("Custom DocPerm", {"parent": "Work Item"}))
+2026-07-11 06:07:04,246 INFO ipython === session end ===
+2026-07-11 06:12:41,163 INFO ipython === bench console session ===
+2026-07-11 06:12:41,163 INFO ipython import frappe
+2026-07-11 06:12:41,163 INFO ipython print("EMP:", frappe.db.sql("select name, employee_name, user_id, status from tabEmployee"))
+2026-07-11 06:12:41,163 INFO ipython print("PROJ:", frappe.db.sql("select name, project_key, is_billable from tabProject"))
+2026-07-11 06:12:41,163 INFO ipython print("AC:", frappe.db.sql("select employee, activity_type, costing_rate, billing_rate from `tabActivity Cost`"))
+2026-07-11 06:12:41,163 INFO ipython print("AT:", frappe.db.sql("select name, costing_rate, billing_rate from `tabActivity Type` limit 5"))
+2026-07-11 06:12:41,163 INFO ipython print("WI:", frappe.db.sql("select name, subject, work_item_type, functional_estimated_hours, development_estimated_hours from `tabWork Item` limit 10"))
+2026-07-11 06:12:41,163 INFO ipython === session end ===
+2026-07-11 06:12:50,589 INFO ipython === bench console session ===
+2026-07-11 06:12:50,589 INFO ipython import frappe; print("EMP:", frappe.db.sql("select name, employee_name, user_id, status from tabEmployee")); print("PROJ:", frappe.db.sql("select name, project_key, is_billable from tabProject")); print("AC:", frappe.db.sql("select employee, activity_type, costing_rate, billing_rate from `tabActivity Cost`")); print("AT:", frappe.db.sql("select name, costing_rate, billing_rate from `tabActivity Type` limit 5")); print("WI:", frappe.db.sql("select name, work_item_type from `tabWork Item` limit 10"))
+2026-07-11 06:12:50,589 INFO ipython === session end ===
+2026-07-11 06:13:00,586 INFO ipython === bench console session ===
+2026-07-11 06:13:00,586 INFO ipython import frappe; print("EMP=", frappe.db.sql("select name, employee_name, user_id, status from tabEmployee"))
+2026-07-11 06:13:00,586 INFO ipython === session end ===
+2026-07-11 06:13:23,845 INFO ipython === bench console session ===
+2026-07-11 06:13:23,845 INFO ipython import frappe; e = frappe.get_doc("Employee", "HR-EMP-00001"); e.user_id = "dev@gmail.com"; e.save(ignore_permissions=True); frappe.db.commit(); print("LINKED=", e.user_id)
+2026-07-11 06:13:23,845 INFO ipython === session end ===
+2026-07-12 23:20:08,322 INFO ipython === bench console session ===
+2026-07-12 23:20:08,323 INFO ipython import frappe
+2026-07-12 23:20:08,323 INFO ipython user = "dbg-dev@example.com"
+2026-07-12 23:20:08,323 INFO ipython if not frappe.db.exists("User", user):
+    frappe.get_doc({"doctype":"User","email":user,"first_name":"Dbg","user_type":"System User","roles":[{"role":"Developer"}]}).insert(ignore_permissions=True)
+print("roles:", frappe.get_roles(user))
+2026-07-12 23:20:08,323 INFO ipython print("user_type:", frappe.db.get_value("User", user, "user_type"))
+2026-07-12 23:20:08,323 INFO ipython frappe.set_user(user)
+2026-07-12 23:20:08,323 INFO ipython print("has_permission create:", frappe.has_permission("Hour Request", "create", debug=True))
+2026-07-12 23:20:08,323 INFO ipython frappe.set_user("Administrator")
+2026-07-12 23:20:08,323 INFO ipython frappe.delete_doc("User", user, force=True, ignore_permissions=True)
+2026-07-12 23:20:08,323 INFO ipython frappe.db.rollback()
+2026-07-12 23:20:08,323 INFO ipython === session end ===
+2026-07-12 23:21:07,275 INFO ipython === bench console session ===
+2026-07-12 23:21:07,275 INFO ipython import frappe, traceback
+2026-07-12 23:21:07,275 INFO ipython user = "dbg-dev@example.com"
+2026-07-12 23:21:07,275 INFO ipython frappe.get_doc({"doctype":"User","email":user,"first_name":"Dbg","user_type":"System User","roles":[{"role":"Developer"}]}).insert(ignore_permissions=True)
+2026-07-12 23:21:07,275 INFO ipython company = frappe.db.get_value("Company", {}, "name")
+2026-07-12 23:21:07,275 INFO ipython print("company:", company)
+2026-07-12 23:21:07,275 INFO ipython emp_other = frappe.get_doc({"doctype":"Employee","first_name":"DbgOther","gender":"Male","date_of_birth":"1990-01-01","date_of_joining":"2020-01-01","company":company,"status":"Active"}).insert(ignore_permissions=True)
+2026-07-12 23:21:07,275 INFO ipython proj = frappe.db.get_value("Project", {"project_key":"DBGP"}) or frappe.get_doc({"doctype":"Project","project_name":"Dbg Project","project_key":"DBGP"}).insert(ignore_permissions=True).name
+2026-07-12 23:21:07,275 INFO ipython wi = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"dbg","work_item_type":"Task","development_estimated_hours":5}).insert()
+2026-07-12 23:21:07,275 INFO ipython frappe.set_user(user)
+2026-07-12 23:21:07,275 INFO ipython try:
+    frappe.get_doc({"doctype":"Hour Request","work_item":wi.name,"employee":emp_other.name,"team":"Development","additional_hours":2,"reason":"t"}).insert()
+    print("INSERTED (unexpected)")
+except frappe.PermissionError:
+    print("PERMISSION ERROR")
+    traceback.print_exc()
+except frappe.ValidationError as e:
+    print("VALIDATION ERROR (expected):", e)
+frappe.set_user("Administrator")
+2026-07-12 23:21:07,275 INFO ipython frappe.db.rollback()
+2026-07-12 23:21:07,275 INFO ipython === session end ===
+2026-07-13 00:33:16,870 INFO ipython === bench console session ===
+2026-07-13 00:33:16,871 INFO ipython import frappe, json
+2026-07-13 00:33:16,871 INFO ipython rows = frappe.db.sql("""
+select ts.name, ts.employee, ts.docstatus, tsd.work_item, tsd.team, tsd.hours, ts.modified
+from `tabTimesheet Detail` tsd join `tabTimesheet` ts on ts.name = tsd.parent
+where tsd.work_item is not null and ts.modified > '2026-07-12'
+order by ts.modified desc limit 10""", as_dict=True)
+2026-07-13 00:33:16,871 INFO ipython print(json.dumps(rows, indent=1, default=str))
+2026-07-13 00:33:16,871 INFO ipython === session end ===
+2026-07-13 00:33:41,213 INFO ipython === bench console session ===
+2026-07-13 00:33:41,214 INFO ipython import frappe, json
+2026-07-13 00:33:41,214 INFO ipython print("ECOM-24 ===")
+2026-07-13 00:33:41,214 INFO ipython est = frappe.db.get_value("Work Item", "ECOM-24", ["subject","functional_estimated_hours","development_estimated_hours","is_group"], as_dict=True)
+2026-07-13 00:33:41,214 INFO ipython print("estimates:", dict(est))
+2026-07-13 00:33:41,214 INFO ipython print("allocations:", json.dumps(frappe.get_all("Work Item Allocation", filters={"parent":"ECOM-24"}, fields=["employee","team","allocated_hours","consumed_hours","remaining_hours"]), default=str))
+2026-07-13 00:33:41,214 INFO ipython print("hour requests:", json.dumps(frappe.get_all("Hour Request", filters={"work_item":"ECOM-24"}, fields=["name","employee","team","additional_hours","status"]), default=str))
+2026-07-13 00:33:41,214 INFO ipython print("employees:")
+2026-07-13 00:33:41,214 INFO ipython for e in ("HR-EMP-00001","HR-EMP-00002"):
+    print(e, frappe.db.get_value("Employee", e, ["employee_name","user_id"]))
+print("all timesheet rows vs ECOM-24:")
+2026-07-13 00:33:41,214 INFO ipython print(json.dumps(frappe.db.sql("""select ts.name, ts.employee, ts.docstatus, tsd.team, tsd.hours
+ from `tabTimesheet Detail` tsd join `tabTimesheet` ts on ts.name=tsd.parent
+ where tsd.work_item='ECOM-24' order by ts.creation""", as_dict=True), default=str))
+2026-07-13 00:33:41,214 INFO ipython === session end ===
+2026-07-13 00:34:06,433 INFO ipython === bench console session ===
+2026-07-13 00:34:06,433 INFO ipython import frappe
+2026-07-13 00:34:06,434 INFO ipython he = frappe.get_hooks("doc_events") or {}
+2026-07-13 00:34:06,434 INFO ipython print("Timesheet hooks:", dict(he.get("Timesheet", {})))
+2026-07-13 00:34:06,434 INFO ipython from sigzen_agile.overrides.timesheet import enforce_allocation, set_team
+2026-07-13 00:34:06,434 INFO ipython ts = frappe.get_doc("Timesheet", "TS-2026-00007")
+2026-07-13 00:34:06,434 INFO ipython print("employee:", ts.employee, "docstatus:", ts.docstatus)
+2026-07-13 00:34:06,434 INFO ipython === session end ===
+2026-07-13 00:34:21,157 INFO ipython === bench console session ===
+2026-07-13 00:34:21,157 INFO ipython import frappe
+2026-07-13 00:34:21,157 INFO ipython from sigzen_agile.overrides.timesheet import enforce_allocation
+2026-07-13 00:34:21,157 INFO ipython ts = frappe.get_doc("Timesheet", "TS-2026-00007")
+2026-07-13 00:34:21,157 INFO ipython === session end ===
+2026-07-13 00:34:33,255 INFO ipython === bench console session ===
+2026-07-13 00:34:33,255 INFO ipython import frappe
+2026-07-13 00:34:33,255 INFO ipython from sigzen_agile.overrides.timesheet import enforce_allocation
+2026-07-13 00:34:33,255 INFO ipython ts = frappe.get_doc("Timesheet", "TS-2026-00007")
+2026-07-13 00:34:33,255 INFO ipython === session end ===
+2026-07-13 04:10:07,528 INFO ipython === bench console session ===
+2026-07-13 04:10:07,529 INFO ipython import frappe
+2026-07-13 04:10:07,530 INFO ipython report = frappe.get_doc("Report", "Hour Request Register")
+2026-07-13 04:10:07,530 INFO ipython print("roles on report:", [r.role for r in report.roles])
+2026-07-13 04:10:07,530 INFO ipython print("vasu roles:", frappe.get_roles("vasu@gmail.com"))
+2026-07-13 04:10:07,530 INFO ipython frappe.set_user("vasu@gmail.com")
+2026-07-13 04:10:07,530 INFO ipython print("is_permitted:", report.is_permitted())
+2026-07-13 04:10:07,530 INFO ipython print("has_permission HRQ report:", frappe.has_permission("Hour Request", "report"))
+2026-07-13 04:10:07,530 INFO ipython print("has_permission Report read:", frappe.has_permission("Report", "read"))
+2026-07-13 04:10:07,530 INFO ipython frappe.set_user("Administrator")
+2026-07-13 04:10:07,530 INFO ipython === session end ===
+2026-07-13 04:11:59,695 INFO ipython === bench console session ===
+2026-07-13 04:11:59,696 INFO ipython import frappe
+2026-07-13 04:11:59,696 INFO ipython frappe.set_user("vasu@gmail.com")
+2026-07-13 04:11:59,696 INFO ipython print("report perm:", frappe.has_permission("Hour Request", "report"))
+2026-07-13 04:11:59,696 INFO ipython print("list scoped:", frappe.get_list("Hour Request", pluck="name"))
+2026-07-13 04:11:59,696 INFO ipython from sigzen_agile.sigzen_agile.report.hour_request_register.hour_request_register import execute
+2026-07-13 04:11:59,696 INFO ipython cols, data = execute({})
+2026-07-13 04:11:59,696 INFO ipython print("register rows for vasu:", [(d["name"], d["employee"]) for d in data])
+2026-07-13 04:11:59,696 INFO ipython frappe.set_user("Administrator")
+2026-07-13 04:11:59,696 INFO ipython print("admin sees:", len(execute({})[1]), "rows total")
+2026-07-13 04:11:59,696 INFO ipython === session end ===
+2026-07-13 04:12:13,603 INFO ipython === bench console session ===
+2026-07-13 04:12:13,603 INFO ipython import frappe
+2026-07-13 04:12:13,603 INFO ipython print("total HRQs in DB:", frappe.db.count("Hour Request"))
+2026-07-13 04:12:13,603 INFO ipython frappe.set_user("vasu@gmail.com")
+2026-07-13 04:12:13,603 INFO ipython print("report perm for vasu:", frappe.has_permission("Hour Request", "report"))
+2026-07-13 04:12:13,603 INFO ipython frappe.set_user("Administrator")
+2026-07-13 04:12:13,603 INFO ipython === session end ===
+2026-07-13 05:04:29,036 INFO ipython === bench console session ===
+2026-07-13 05:04:29,037 INFO ipython import frappe
+2026-07-13 05:04:29,037 INFO ipython frappe.set_user("vasu@gmail.com")
+2026-07-13 05:04:29,037 INFO ipython print("vasu sees work items:", frappe.get_list("Work Item", pluck="name"))
+2026-07-13 05:04:29,037 INFO ipython print("L1 perms on Work Item:", frappe.db.sql("select role, `write` from `tabDocPerm` where parent='Work Item' and permlevel=1"))
+2026-07-13 05:04:29,037 INFO ipython frappe.set_user("Administrator")
+2026-07-13 05:04:29,037 INFO ipython === session end ===
+2026-07-13 05:15:48,219 INFO ipython === bench console session ===
+2026-07-13 05:15:48,219 INFO ipython import frappe, json
+2026-07-13 05:15:48,219 INFO ipython card = frappe.get_doc("Number Card", "Open Work Items")
+2026-07-13 05:15:48,219 INFO ipython print("card filters:", card.filters_json, "| function:", card.function, "| dt:", card.document_type)
+2026-07-13 05:15:48,219 INFO ipython print("total WI in DB:", frappe.db.count("Work Item"))
+2026-07-13 05:15:48,219 INFO ipython print("open WI in DB:", frappe.db.count("Work Item", {"status": ("!=", "Done")}))
+2026-07-13 05:15:48,220 INFO ipython frappe.set_user("vasu@gmail.com")
+2026-07-13 05:15:48,220 INFO ipython print("vasu visible:", frappe.get_list("Work Item", pluck="name"))
+2026-07-13 05:15:48,220 INFO ipython print("vasu visible open:", frappe.get_list("Work Item", filters={"status": ("!=", "Done")}, pluck="name"))
+2026-07-13 05:15:48,220 INFO ipython from frappe.desk.doctype.number_card.number_card import get_result
+2026-07-13 05:15:48,220 INFO ipython print("card result as vasu:", get_result(json.dumps(card.as_dict(convert_dates_to_str=True), default=str), card.function))
+2026-07-13 05:15:48,220 INFO ipython frappe.set_user("Administrator")
+2026-07-13 05:15:48,220 INFO ipython === session end ===
+2026-07-13 05:16:07,237 INFO ipython === bench console session ===
+2026-07-13 05:16:07,237 INFO ipython import frappe
+2026-07-13 05:16:07,238 INFO ipython card = frappe.get_doc("Number Card", "Open Work Items")
+2026-07-13 05:16:07,238 INFO ipython print("OUT card filters:", card.filters_json, "| fn:", card.function)
+2026-07-13 05:16:07,238 INFO ipython print("OUT total WI:", frappe.db.count("Work Item"), "| open WI:", frappe.db.count("Work Item", {"status": ("!=", "Done")}))
+2026-07-13 05:16:07,238 INFO ipython frappe.set_user("vasu@gmail.com")
+2026-07-13 05:16:07,238 INFO ipython print("OUT vasu all:", len(frappe.get_list("Work Item", pluck="name")), "| vasu open:", len(frappe.get_list("Work Item", filters={"status": ("!=", "Done")}, pluck="name")))
+2026-07-13 05:16:07,238 INFO ipython from frappe.desk.doctype.number_card.number_card import get_result
+2026-07-13 05:16:07,238 INFO ipython print("OUT card as vasu:", get_result(frappe.as_json(card), card.function))
+2026-07-13 05:16:07,238 INFO ipython frappe.set_user("Administrator")
+2026-07-13 05:16:07,238 INFO ipython print("OUT card as admin:", get_result(frappe.as_json(card), card.function))
+2026-07-13 05:16:07,238 INFO ipython === session end ===
+2026-07-13 05:16:21,133 INFO ipython === bench console session ===
+2026-07-13 05:16:21,133 INFO ipython import frappe
+2026-07-13 05:16:21,133 INFO ipython card = frappe.get_doc("Number Card", "Open Work Items")
+2026-07-13 05:16:21,133 INFO ipython print("card filters:", card.filters_json, "| fn:", card.function)
+2026-07-13 05:16:21,133 INFO ipython print("total WI:", frappe.db.count("Work Item"), "| open WI:", frappe.db.count("Work Item", {"status": ("!=", "Done")}))
+2026-07-13 05:16:21,133 INFO ipython frappe.set_user("vasu@gmail.com")
+2026-07-13 05:16:21,133 INFO ipython print("vasu all:", len(frappe.get_list("Work Item", pluck="name")), "| vasu open:", len(frappe.get_list("Work Item", filters={"status": ("!=", "Done")}, pluck="name")))
+2026-07-13 05:16:21,133 INFO ipython from frappe.desk.doctype.number_card.number_card import get_result
+2026-07-13 05:16:21,133 INFO ipython print("card as vasu:", get_result(frappe.as_json(card), card.function))
+2026-07-13 05:16:21,133 INFO ipython frappe.set_user("Administrator")
+2026-07-13 05:16:21,133 INFO ipython print("card as admin:", get_result(frappe.as_json(card), card.function))
+2026-07-13 05:16:21,133 INFO ipython === session end ===
+2026-07-13 05:16:35,426 INFO ipython === bench console session ===
+2026-07-13 05:16:35,426 INFO ipython import frappe
+2026-07-13 05:16:35,426 INFO ipython card = frappe.get_doc("Number Card", "Open Work Items")
+2026-07-13 05:16:35,426 INFO ipython print("filters_json:", repr(card.filters_json))
+2026-07-13 05:16:35,426 INFO ipython print("total WI:", frappe.db.count("Work Item"), "| open WI:", frappe.db.count("Work Item", {"status": ("!=", "Done")}))
+2026-07-13 05:16:35,426 INFO ipython from frappe.desk.doctype.number_card.number_card import get_result
+2026-07-13 05:16:35,426 INFO ipython frappe.set_user("vasu@gmail.com")
+2026-07-13 05:16:35,426 INFO ipython print("vasu open visible:", frappe.get_list("Work Item", filters={"status": ("!=", "Done")}, pluck="name"))
+2026-07-13 05:16:35,426 INFO ipython print("card as vasu:", get_result(frappe.as_json(card), card.filters_json))
+2026-07-13 05:16:35,426 INFO ipython frappe.set_user("Administrator")
+2026-07-13 05:16:35,427 INFO ipython print("card as admin:", get_result(frappe.as_json(card), card.filters_json))
+2026-07-13 05:16:35,427 INFO ipython === session end ===
+2026-07-13 05:18:11,444 INFO ipython === bench console session ===
+2026-07-13 05:18:11,444 INFO ipython import frappe, json
+2026-07-13 05:18:11,444 INFO ipython card = frappe.get_doc("Number Card", "My Open Work Items")
+2026-07-13 05:18:11,444 INFO ipython print("dynamic:", card.dynamic_filters_json)
+2026-07-13 05:18:11,444 INFO ipython from frappe.desk.doctype.number_card.number_card import get_result
+2026-07-13 05:18:11,444 INFO ipython frappe.set_user("vasu@gmail.com")
+2026-07-13 05:18:11,444 INFO ipython merged = json.dumps(json.loads(card.filters_json) + [["Work Item", "assignee", "=", frappe.session.user]])
+2026-07-13 05:18:11,444 INFO ipython print("My Open Work Items as vasu:", get_result(frappe.as_json(card), merged))
+2026-07-13 05:18:11,444 INFO ipython frappe.set_user("Administrator")
+2026-07-13 05:18:11,444 INFO ipython === session end ===
+2026-07-13 05:39:44,448 INFO ipython === bench console session ===
+2026-07-13 05:39:44,449 INFO ipython import frappe
+2026-07-13 05:39:44,449 INFO ipython print("roles:", frappe.get_roles("uat-po@test.com"))
+2026-07-13 05:39:44,449 INFO ipython print("enabled/type:", frappe.db.get_value("User", "uat-po@test.com", ["enabled", "user_type"]))
+2026-07-13 05:39:44,449 INFO ipython frappe.set_user("uat-po@test.com")
+2026-07-13 05:39:44,449 INFO ipython print("create perm:", frappe.has_permission("Work Item", "create"))
+2026-07-13 05:39:44,449 INFO ipython print("user perms:", frappe.permissions.get_user_permissions("uat-po@test.com"))
+2026-07-13 05:39:44,449 INFO ipython frappe.set_user("Administrator")
+2026-07-13 05:39:44,449 INFO ipython === session end ===
+2026-07-13 05:41:07,654 INFO ipython === bench console session ===
+2026-07-13 05:41:07,654 INFO ipython import frappe, traceback
+2026-07-13 05:41:07,654 INFO ipython project = frappe.db.get_value("Project", {"project_key": "UATX"})
+2026-07-13 05:41:07,654 INFO ipython print("project:", project)
+2026-07-13 05:41:07,654 INFO ipython frappe.set_user("uat-po@test.com")
+2026-07-13 05:41:07,654 INFO ipython try:
+    doc = frappe.get_doc({"doctype": "Work Item", "project": project, "subject": "console epic", "work_item_type": "Epic"})
+    doc.insert()
+    print("INSERTED", doc.name)
+except Exception:
+    traceback.print_exc()
+    print("perm doc-level:", frappe.has_permission("Work Item", "create", doc=doc, debug=True))
+frappe.set_user("Administrator")
+2026-07-13 05:41:07,655 INFO ipython frappe.db.rollback()
+2026-07-13 05:41:07,655 INFO ipython === session end ===
+2026-07-13 05:41:22,960 INFO ipython === bench console session ===
+2026-07-13 05:41:22,961 INFO ipython import frappe
+2026-07-13 05:41:22,961 INFO ipython project = frappe.db.get_value("Project", {"project_key": "UATX"})
+2026-07-13 05:41:22,961 INFO ipython frappe.set_user("uat-po@test.com")
+2026-07-13 05:41:22,961 INFO ipython doc = frappe.get_doc({"doctype": "Work Item", "project": project, "subject": "console epic", "work_item_type": "Epic"})
+2026-07-13 05:41:22,961 INFO ipython print("PERMISSION DEBUG")
+2026-07-13 05:41:22,961 INFO ipython result = frappe.has_permission("Work Item", "create", doc=doc, debug=True, print_logs=True)
+2026-07-13 05:41:22,961 INFO ipython print("result:", result)
+2026-07-13 05:41:22,961 INFO ipython frappe.set_user("Administrator")
+2026-07-13 05:41:22,961 INFO ipython === session end ===
+2026-07-13 05:41:53,600 INFO ipython === bench console session ===
+2026-07-13 05:41:53,600 INFO ipython import frappe
+2026-07-13 05:41:53,600 INFO ipython from frappe.permissions import _pop_debug_log
+2026-07-13 05:41:53,600 INFO ipython project = frappe.db.get_value("Project", {"project_key": "UATX"})
+2026-07-13 05:41:53,600 INFO ipython frappe.set_user("uat-po@test.com")
+2026-07-13 05:41:53,600 INFO ipython doc = frappe.get_doc({"doctype": "Work Item", "project": project, "subject": "console epic", "work_item_type": "Epic"})
+2026-07-13 05:41:53,600 INFO ipython result = frappe.has_permission("Work Item", "create", doc=doc, debug=True)
+2026-07-13 05:41:53,600 INFO ipython print("RESULT:", result)
+2026-07-13 05:41:53,600 INFO ipython for line in _pop_debug_log():
+    print("LOG:", line[:220])
+frappe.set_user("Administrator")
+2026-07-13 05:41:53,600 INFO ipython === session end ===
+2026-07-13 05:46:09,934 INFO ipython === bench console session ===
+2026-07-13 05:46:09,934 INFO ipython import frappe, traceback
+2026-07-13 05:46:09,934 INFO ipython frappe.set_user("uat-dev@test.com")
+2026-07-13 05:46:09,934 INFO ipython emp = frappe.db.get_value("Employee", {"user_id": "uat-dev@test.com"})
+2026-07-13 05:46:09,934 INFO ipython task = frappe.db.get_value("Work Item", {"subject": "Build login API"})
+2026-07-13 05:46:09,934 INFO ipython try:
+    hrq = frappe.get_doc({"doctype": "Hour Request", "work_item": task, "employee": emp, "team": "Functional", "additional_hours": 1, "reason": "self"}).insert()
+    hrq.status = "Approved"
+    hrq.save()
+    print("NOT BLOCKED")
+except Exception:
+    traceback.print_exc()
+frappe.set_user("Administrator")
+2026-07-13 05:46:09,935 INFO ipython frappe.db.rollback()
+2026-07-13 05:46:09,935 INFO ipython === session end ===
+2026-07-14 05:09:26,770 INFO ipython === bench console session ===
+2026-07-14 05:09:26,772 INFO ipython import frappe
+2026-07-14 05:09:26,772 INFO ipython for r in ("Functional Head", "Functional Consultant", "Team Lead"):
+    print(r, "->", frappe.db.exists("Role", r), "desk_access=", frappe.db.get_value("Role", r, "desk_access"))
+print("Development Head exists ->", frappe.db.exists("Role", "Development Head"))
+2026-07-14 05:09:26,772 INFO ipython print("---Work Item permlevels---")
+2026-07-14 05:09:26,772 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-14 05:09:26,772 INFO ipython for fn in ("description", "functional_estimated_hours", "development_estimated_hours", "allocations"):
+    f = meta.get_field(fn)
+    print(fn, "permlevel=", f.permlevel)
+print("---Work Item perms for new roles---")
+2026-07-14 05:09:26,772 INFO ipython === session end ===
+2026-07-14 05:09:53,683 INFO ipython === bench console session ===
+2026-07-14 05:09:53,684 INFO ipython import frappe
+2026-07-14 05:09:53,684 INFO ipython for role in ("Team Lead", "Functional Head", "Functional Consultant"):
+    rows = frappe.get_all("Custom DocPerm", filters={"parent":"Work Item","role":role}, fields=["permlevel","read","write","create"], order_by="permlevel")
+    print(role, rows)
+print("---Hour Request UNRESTRICTED_ROLES check---")
+2026-07-14 05:09:53,684 INFO ipython from sigzen_agile.sigzen_agile.doctype.hour_request.hour_request import _deciders_for
+2026-07-14 05:09:53,684 INFO ipython print("Functional deciders:", _deciders_for("Functional"))
+2026-07-14 05:09:53,684 INFO ipython print("Development deciders:", _deciders_for("Development"))
+2026-07-14 05:09:53,684 INFO ipython === session end ===
+2026-07-14 05:10:08,634 INFO ipython === bench console session ===
+2026-07-14 05:10:08,634 INFO ipython import frappe
+2026-07-14 05:10:08,634 INFO ipython for role in ("Team Lead", "Functional Head", "Functional Consultant", "Developer"):
+    rows = frappe.get_all("DocPerm", filters={"parent":"Work Item","role":role}, fields=["permlevel","read","write","create"], order_by="permlevel")
+    print(role, rows)
+print("---Hour Request DocPerm---")
+2026-07-14 05:10:08,634 INFO ipython for role in ("Functional Head","Functional Consultant","Team Lead"):
+    rows = frappe.get_all("DocPerm", filters={"parent":"Hour Request","role":role}, fields=["permlevel","read","write","create"])
+    print(role, rows)
+print("---Change Request DocPerm---")
+2026-07-14 05:10:08,634 INFO ipython print(frappe.get_all("DocPerm", filters={"parent":"Change Request","role":"Functional Head"}, fields=["permlevel","read"]))
+2026-07-14 05:10:08,634 INFO ipython === session end ===
+2026-07-14 05:10:26,385 INFO ipython === bench console session ===
+2026-07-14 05:10:26,385 INFO ipython import frappe
+2026-07-14 05:10:26,385 INFO ipython for dt,role in [("Project","Functional Head"),("Project","Functional Consultant"),("Project","Team Lead"),("Timesheet","Team Lead")]:
+    rows = frappe.get_all("Custom DocPerm", filters={"parent":dt,"role":role}, fields=["permlevel","read","select","write","create","submit","delete"])
+    print(dt, role, rows)
+from sigzen_agile.overrides.timesheet import PRIVILEGED_TIMESHEET_ROLES
+2026-07-14 05:10:26,385 INFO ipython print("Team Lead in PRIVILEGED_TIMESHEET_ROLES:", "Team Lead" in PRIVILEGED_TIMESHEET_ROLES)
+2026-07-14 05:10:26,385 INFO ipython from sigzen_agile.sigzen_agile.doctype.work_item.work_item import UNRESTRICTED_VIEW_ROLES, PROJECT_SCOPED_ROLES, ESTIMATE_ROLES
+2026-07-14 05:10:26,385 INFO ipython print("UNRESTRICTED_VIEW_ROLES:", UNRESTRICTED_VIEW_ROLES)
+2026-07-14 05:10:26,385 INFO ipython print("PROJECT_SCOPED_ROLES:", PROJECT_SCOPED_ROLES)
+2026-07-14 05:10:26,385 INFO ipython print("ESTIMATE_ROLES:", ESTIMATE_ROLES)
+2026-07-14 05:10:26,385 INFO ipython === session end ===
+2026-07-14 05:10:41,285 INFO ipython === bench console session ===
+2026-07-14 05:10:41,286 INFO ipython import frappe
+2026-07-14 05:10:41,286 INFO ipython from sigzen_agile.sigzen_agile.doctype.work_item.work_item import get_permission_query_conditions, has_permission
+2026-07-14 05:10:41,286 INFO ipython # create two throwaway users to prove project scoping without touching real data
+2026-07-14 05:10:41,286 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase1-fc-check@sigzen.local", "Functional Consultant")
+2026-07-14 05:10:41,286 INFO ipython proj = frappe.db.exists("Project", {"project_key":"UATX"}) or frappe.get_all("Project", filters={"project_type":"Service"}, limit=1, pluck="name")
+2026-07-14 05:10:41,286 INFO ipython proj = proj[0] if isinstance(proj, list) else proj
+2026-07-14 05:10:41,286 INFO ipython print("test project:", proj)
+2026-07-14 05:10:41,286 INFO ipython if proj:
+    if not frappe.db.exists("Project User", {"parent": proj, "user": fc}):
+        p = frappe.get_doc("Project", proj)
+        p.append("users", {"user": fc})
+        p.save(ignore_permissions=True)
+    cond = get_permission_query_conditions(fc)
+    print("condition includes project scope:", proj in cond)
+frappe.db.rollback()
+2026-07-14 05:10:41,286 INFO ipython === session end ===
+2026-07-14 05:10:56,191 INFO ipython === bench console session ===
+2026-07-14 05:10:56,191 INFO ipython import frappe
+2026-07-14 05:10:56,191 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 05:10:56,191 INFO ipython from sigzen_agile.sigzen_agile.doctype.work_item.work_item import get_permission_query_conditions
+2026-07-14 05:10:56,191 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase1-fc-check@sigzen.local", "Functional Consultant")
+2026-07-14 05:10:56,191 INFO ipython proj = frappe.get_all("Project", filters={"project_key":"UATX"}, limit=1, pluck="name")
+2026-07-14 05:10:56,191 INFO ipython proj = proj[0] if proj else frappe.get_all("Project", limit=1, pluck="name")[0]
+2026-07-14 05:10:56,191 INFO ipython print("test project:", proj)
+2026-07-14 05:10:56,191 INFO ipython if not frappe.db.exists("Project User", {"parent": proj, "user": fc}):
+    p = frappe.get_doc("Project", proj)
+    p.append("users", {"user": fc})
+    p.save(ignore_permissions=True)
+cond = get_permission_query_conditions(fc)
+2026-07-14 05:10:56,191 INFO ipython print("condition:", cond)
+2026-07-14 05:10:56,191 INFO ipython print("includes project scope:", proj in cond)
+2026-07-14 05:10:56,191 INFO ipython frappe.db.rollback()
+2026-07-14 05:10:56,191 INFO ipython === session end ===
+2026-07-14 05:11:07,547 INFO ipython === bench console session ===
+2026-07-14 05:11:07,547 INFO ipython import frappe
+2026-07-14 05:11:07,547 INFO ipython print("user still exists:", frappe.db.exists("User", "phase1-fc-check@sigzen.local"))
+2026-07-14 05:11:07,547 INFO ipython === session end ===
+2026-07-14 05:12:26,181 INFO ipython === bench console session ===
+2026-07-14 05:12:26,182 INFO ipython import frappe
+2026-07-14 05:12:26,182 INFO ipython frappe.set_user("Administrator")
+2026-07-14 05:12:26,182 INFO ipython sm_email = frappe.db.get_value("Has Role", {"role":"Scrum Master","parenttype":"User"}, "parent")
+2026-07-14 05:12:26,182 INFO ipython print("sm user:", sm_email)
+2026-07-14 05:12:26,182 INFO ipython wi = frappe.get_all("Work Item", filters={"work_item_type":"Task"}, limit=1, pluck="name")
+2026-07-14 05:12:26,182 INFO ipython print("task:", wi)
+2026-07-14 05:12:26,182 INFO ipython if wi:
+    frappe.set_user(sm_email)
+    doc = frappe.get_doc("Work Item", wi[0])
+    print("before:", doc.development_estimated_hours)
+    doc.development_estimated_hours = 9
+    doc.save()
+    frappe.set_user("Administrator")
+    doc2 = frappe.get_doc("Work Item", wi[0])
+    print("after (as admin):", doc2.development_estimated_hours)
+frappe.db.rollback()
+2026-07-14 05:12:26,182 INFO ipython === session end ===
+2026-07-14 05:12:43,208 INFO ipython === bench console session ===
+2026-07-14 05:12:43,208 INFO ipython import frappe
+2026-07-14 05:12:43,208 INFO ipython rows = frappe.get_all("DocPerm", filters={"parent":"Work Item","permlevel":4}, fields=["role","read","write","permlevel"])
+2026-07-14 05:12:43,208 INFO ipython print(rows)
+2026-07-14 05:12:43,208 INFO ipython print("---meta perms---")
+2026-07-14 05:12:43,208 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-14 05:12:43,208 INFO ipython for p in meta.permissions:
+    if p.permlevel == 4:
+        print(p.role, p.read, p.write)
+print("---get_role_permissions---")
+2026-07-14 05:12:43,208 INFO ipython from frappe.permissions import get_role_permissions
+2026-07-14 05:12:43,208 INFO ipython perms = get_role_permissions(meta, user="uat-sm@test.com")
+2026-07-14 05:12:43,208 INFO ipython print(perms)
+2026-07-14 05:12:43,208 INFO ipython === session end ===
+2026-07-14 05:13:10,286 INFO ipython === bench console session ===
+2026-07-14 05:13:10,286 INFO ipython import frappe
+2026-07-14 05:13:10,286 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-14 05:13:10,286 INFO ipython print("total permission rows:", len(meta.permissions))
+2026-07-14 05:13:10,286 INFO ipython for p in meta.permissions:
+    print(repr(p.role), repr(p.permlevel), type(p.permlevel), p.read, p.write)
+exit()
+2026-07-14 05:13:10,286 INFO ipython === session end ===
+2026-07-14 05:13:39,281 INFO ipython === bench console session ===
+2026-07-14 05:13:39,282 INFO ipython import frappe
+2026-07-14 05:13:39,282 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-14 05:13:39,282 INFO ipython print("total permission rows:", len(meta.permissions))
+2026-07-14 05:13:39,282 INFO ipython roles_seen = sorted({(p.role, p.permlevel) for p in meta.permissions})
+2026-07-14 05:13:39,282 INFO ipython for r in roles_seen: print(r)
+2026-07-14 05:13:39,282 INFO ipython === session end ===
+2026-07-14 05:14:31,823 INFO ipython === bench console session ===
+2026-07-14 05:14:31,823 INFO ipython import frappe
+2026-07-14 05:14:31,824 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-14 05:14:31,824 INFO ipython print("total permission rows:", len(meta.permissions))
+2026-07-14 05:14:31,824 INFO ipython roles_seen = sorted({(p.role, p.permlevel) for p in meta.permissions})
+2026-07-14 05:14:31,824 INFO ipython for r in roles_seen: print(r)
+2026-07-14 05:14:31,824 INFO ipython === session end ===
+2026-07-14 05:14:52,191 INFO ipython === bench console session ===
+2026-07-14 05:14:52,191 INFO ipython import frappe
+2026-07-14 05:14:52,191 INFO ipython print("DocPerm count (direct):", frappe.db.count("DocPerm", {"parent":"Work Item"}))
+2026-07-14 05:14:52,191 INFO ipython rows = frappe.get_all("DocPerm", filters={"parent":"Work Item"}, fields=["role","permlevel","read","write","create"], order_by="permlevel,role")
+2026-07-14 05:14:52,191 INFO ipython for r in rows: print(r)
+2026-07-14 05:14:52,191 INFO ipython print("---DocType.permissions (raw get_doc)---")
+2026-07-14 05:14:52,191 INFO ipython dt = frappe.get_doc("DocType", "Work Item")
+2026-07-14 05:14:52,191 INFO ipython print("count:", len(dt.permissions))
+2026-07-14 05:14:52,191 INFO ipython for p in dt.permissions: print(p.role, p.permlevel, p.read, p.write)
+2026-07-14 05:14:52,192 INFO ipython === session end ===
+2026-07-14 05:15:48,480 INFO ipython === bench console session ===
+2026-07-14 05:15:48,480 INFO ipython import frappe
+2026-07-14 05:15:48,480 INFO ipython frappe.clear_cache(doctype="Work Item")
+2026-07-14 05:15:48,480 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-14 05:15:48,480 INFO ipython print("total permission rows:", len(meta.permissions))
+2026-07-14 05:15:48,480 INFO ipython roles_seen = sorted({(p.role, p.permlevel) for p in meta.permissions})
+2026-07-14 05:15:48,480 INFO ipython for r in roles_seen: print(r)
+2026-07-14 05:15:48,480 INFO ipython === session end ===
+2026-07-14 05:17:16,235 INFO ipython === bench console session ===
+2026-07-14 05:17:16,235 INFO ipython import frappe
+2026-07-14 05:17:16,235 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-14 05:17:16,235 INFO ipython print("total permission rows:", len(meta.permissions))
+2026-07-14 05:17:16,235 INFO ipython roles_seen = sorted({(p.role, p.permlevel) for p in meta.permissions})
+2026-07-14 05:17:16,235 INFO ipython for r in roles_seen: print(r)
+2026-07-14 05:17:16,235 INFO ipython === session end ===
+2026-07-14 05:17:39,985 INFO ipython === bench console session ===
+2026-07-14 05:17:39,985 INFO ipython import frappe
+2026-07-14 05:17:39,985 INFO ipython rows = frappe.get_all("Custom DocPerm", filters={"parent":"Work Item"}, fields=["role","permlevel","read","write","create","name"], order_by="permlevel,role")
+2026-07-14 05:17:39,985 INFO ipython print("Custom DocPerm count for Work Item:", len(rows))
+2026-07-14 05:17:39,985 INFO ipython for r in rows: print(r)
+2026-07-14 05:17:39,985 INFO ipython === session end ===
+2026-07-14 05:18:12,331 INFO ipython === bench console session ===
+2026-07-14 05:18:12,331 INFO ipython import frappe
+2026-07-14 05:18:12,331 INFO ipython for dt in ("Hour Request", "Change Request", "Sprint", "Work Item Type", "Work Item Priority", "Work Item Allocation"):
+    n = frappe.db.count("Custom DocPerm", {"parent": dt})
+    print(dt, "-> Custom DocPerm rows:", n)
+exit()
+2026-07-14 05:18:12,331 INFO ipython === session end ===
+2026-07-14 05:18:23,174 INFO ipython === bench console session ===
+2026-07-14 05:18:23,174 INFO ipython import frappe
+2026-07-14 05:18:23,174 INFO ipython print("--- Change Request Custom DocPerm ---")
+2026-07-14 05:18:23,174 INFO ipython for r in frappe.get_all("Custom DocPerm", filters={"parent":"Change Request"}, fields=["role","permlevel","read","write","create"], order_by="permlevel,role"): print(r)
+2026-07-14 05:18:23,174 INFO ipython print("--- Change Request meta.permissions ---")
+2026-07-14 05:18:23,174 INFO ipython for p in frappe.get_meta("Change Request").permissions: print(p.role, p.permlevel, p.read, p.write)
+2026-07-14 05:18:23,174 INFO ipython print("--- Work Item Type Custom DocPerm ---")
+2026-07-14 05:18:23,174 INFO ipython for r in frappe.get_all("Custom DocPerm", filters={"parent":"Work Item Type"}, fields=["role","permlevel","read","write","create"], order_by="permlevel,role"): print(r)
+2026-07-14 05:18:23,174 INFO ipython === session end ===
+2026-07-14 05:27:04,842 INFO ipython === bench console session ===
+2026-07-14 05:27:04,842 INFO ipython import frappe
+2026-07-14 05:27:04,842 INFO ipython print("Work Item Custom DocPerm rows:", frappe.db.count("Custom DocPerm", {"parent":"Work Item"}))
+2026-07-14 05:27:04,842 INFO ipython print("Change Request Custom DocPerm rows:", frappe.db.count("Custom DocPerm", {"parent":"Change Request"}))
+2026-07-14 05:27:04,842 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-14 05:27:04,842 INFO ipython print("Work Item meta.permissions count:", len(meta.permissions))
+2026-07-14 05:27:04,842 INFO ipython roles_seen = sorted({(p.role, p.permlevel) for p in meta.permissions})
+2026-07-14 05:27:04,842 INFO ipython for r in roles_seen: print(r)
+2026-07-14 05:27:04,842 INFO ipython === session end ===
+2026-07-14 05:27:29,213 INFO ipython === bench console session ===
+2026-07-14 05:27:29,214 INFO ipython import frappe
+2026-07-14 05:27:29,214 INFO ipython rows = frappe.get_all("Custom DocPerm", filters={"parent":"Work Item"}, fields=["name","role","permlevel","modified"], order_by="modified desc", limit=5)
+2026-07-14 05:27:29,214 INFO ipython for r in rows: print(r)
+2026-07-14 05:27:29,214 INFO ipython === session end ===
+2026-07-14 05:28:25,575 INFO ipython === bench console session ===
+2026-07-14 05:28:25,576 INFO ipython import frappe
+2026-07-14 05:28:25,576 INFO ipython before = {dt: frappe.db.count("Custom DocPerm", {"parent": dt}) for dt in ("Work Item", "Change Request")}
+2026-07-14 05:28:25,576 INFO ipython print("before:", before)
+2026-07-14 05:28:25,576 INFO ipython for dt in ("Work Item", "Change Request"):
+    names = frappe.get_all("Custom DocPerm", filters={"parent": dt}, pluck="name")
+    for n in names:
+        frappe.delete_doc("Custom DocPerm", n, ignore_permissions=True, force=True)
+    print(dt, "deleted", len(names))
+frappe.db.commit()
+2026-07-14 05:28:25,576 INFO ipython frappe.clear_cache(doctype="Work Item")
+2026-07-14 05:28:25,576 INFO ipython frappe.clear_cache(doctype="Change Request")
+2026-07-14 05:28:25,576 INFO ipython after = {dt: frappe.db.count("Custom DocPerm", {"parent": dt}) for dt in ("Work Item", "Change Request")}
+2026-07-14 05:28:25,576 INFO ipython print("after:", after)
+2026-07-14 05:28:25,576 INFO ipython === session end ===
+2026-07-14 05:28:43,929 INFO ipython === bench console session ===
+2026-07-14 05:28:43,929 INFO ipython import frappe
+2026-07-14 05:28:43,929 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-14 05:28:43,929 INFO ipython print("Work Item meta.permissions count:", len(meta.permissions))
+2026-07-14 05:28:43,930 INFO ipython roles = sorted({(p.role, p.permlevel, p.read, p.write) for p in meta.permissions})
+2026-07-14 05:28:43,930 INFO ipython for r in roles: print(r)
+2026-07-14 05:28:43,930 INFO ipython print("---Change Request---")
+2026-07-14 05:28:43,930 INFO ipython meta2 = frappe.get_meta("Change Request")
+2026-07-14 05:28:43,930 INFO ipython for p in meta2.permissions: print(p.role, p.permlevel, p.read, p.write)
+2026-07-14 05:28:43,930 INFO ipython === session end ===
+2026-07-14 05:29:04,467 INFO ipython === bench console session ===
+2026-07-14 05:29:04,467 INFO ipython import frappe
+2026-07-14 05:29:04,467 INFO ipython frappe.set_user("Administrator")
+2026-07-14 05:29:04,467 INFO ipython sm_email = frappe.db.get_value("Has Role", {"role":"Scrum Master","parenttype":"User"}, "parent")
+2026-07-14 05:29:04,467 INFO ipython wi = frappe.get_all("Work Item", filters={"work_item_type":"Task"}, limit=1, pluck="name")[0]
+2026-07-14 05:29:04,467 INFO ipython frappe.set_user(sm_email)
+2026-07-14 05:29:04,467 INFO ipython doc = frappe.get_doc("Work Item", wi)
+2026-07-14 05:29:04,467 INFO ipython before = doc.development_estimated_hours
+2026-07-14 05:29:04,467 INFO ipython doc.development_estimated_hours = 42
+2026-07-14 05:29:04,467 INFO ipython doc.save()
+2026-07-14 05:29:04,467 INFO ipython frappe.set_user("Administrator")
+2026-07-14 05:29:04,467 INFO ipython doc2 = frappe.get_doc("Work Item", wi)
+2026-07-14 05:29:04,467 INFO ipython print("before:", before, "after SM write, read as Admin:", doc2.development_estimated_hours)
+2026-07-14 05:29:04,467 INFO ipython doc2.development_estimated_hours = before
+2026-07-14 05:29:04,467 INFO ipython doc2.flags.ignore_permissions = True
+2026-07-14 05:29:04,467 INFO ipython doc2.save()
+2026-07-14 05:29:04,467 INFO ipython frappe.db.commit()
+2026-07-14 05:29:04,467 INFO ipython === session end ===
+2026-07-14 06:03:09,275 INFO ipython === bench console session ===
+2026-07-14 06:03:09,276 INFO ipython import frappe
+2026-07-14 06:03:09,276 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:03:09,276 INFO ipython fh_email = frappe.db.get_value("Has Role", {"role":"Functional Head","parenttype":"User"}, "parent")
+2026-07-14 06:03:09,276 INFO ipython print("functional head user:", fh_email)
+2026-07-14 06:03:09,276 INFO ipython wi = frappe.get_all("Work Item", filters={"work_item_type":"Story"}, limit=1, pluck="name")
+2026-07-14 06:03:09,276 INFO ipython print("story:", wi)
+2026-07-14 06:03:09,276 INFO ipython if wi and fh_email:
+    frappe.set_user(fh_email)
+    doc = frappe.get_doc("Work Item", wi[0])
+    before = doc.functional_estimated_hours
+    doc.functional_estimated_hours = (before or 0) + 1
+    try:
+        doc.save()
+        frappe.set_user("Administrator")
+        doc2 = frappe.get_doc("Work Item", wi[0])
+        print("before:", before, "attempted:", (before or 0)+1, "after (read as admin):", doc2.functional_estimated_hours)
+    except Exception as e:
+        frappe.set_user("Administrator")
+        print("SAVE RAISED:", type(e).__name__, str(e))
+frappe.db.rollback()
+2026-07-14 06:03:09,276 INFO ipython === session end ===
+2026-07-14 06:03:21,229 INFO ipython === bench console session ===
+2026-07-14 06:03:21,229 INFO ipython import frappe
+2026-07-14 06:03:21,229 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:03:21,229 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 06:03:21,229 INFO ipython email = "phase2-perm-check@sigzen.local"
+2026-07-14 06:03:21,229 INFO ipython if not frappe.db.exists("User", email):
+    u = frappe.get_doc({"doctype":"User","email":email,"first_name":"Phase2Check","send_welcome_email":0})
+    u.append("roles", {"role": "Functional Head"})
+    u.insert(ignore_permissions=True)
+wi = frappe.get_all("Work Item", filters={"work_item_type":"Story"}, limit=1, pluck="name")[0]
+2026-07-14 06:03:21,229 INFO ipython print("story:", wi)
+2026-07-14 06:03:21,229 INFO ipython frappe.set_user(email)
+2026-07-14 06:03:21,229 INFO ipython doc = frappe.get_doc("Work Item", wi)
+2026-07-14 06:03:21,229 INFO ipython before = doc.functional_estimated_hours
+2026-07-14 06:03:21,229 INFO ipython doc.functional_estimated_hours = (before or 0) + 1
+2026-07-14 06:03:21,229 INFO ipython try:
+    doc.save()
+    frappe.set_user("Administrator")
+    doc2 = frappe.get_doc("Work Item", wi)
+    print("before:", before, "attempted:", (before or 0)+1, "after (read as admin):", doc2.functional_estimated_hours)
+except Exception as e:
+    frappe.set_user("Administrator")
+    print("SAVE RAISED:", type(e).__name__, str(e))
+frappe.db.rollback()
+2026-07-14 06:03:21,229 INFO ipython === session end ===
+2026-07-14 06:08:57,225 INFO ipython === bench console session ===
+2026-07-14 06:08:57,225 INFO ipython import frappe
+2026-07-14 06:08:57,225 INFO ipython meta = frappe.get_meta("Work Item")
+2026-07-14 06:08:57,225 INFO ipython roles = sorted({(p.role, p.permlevel, p.read, p.write, p.get("create") or 0) for p in meta.permissions})
+2026-07-14 06:08:57,225 INFO ipython for r in roles: print(r)
+2026-07-14 06:08:57,225 INFO ipython print("---field permlevels---")
+2026-07-14 06:08:57,225 INFO ipython for fn in ("approval_status",):
+    f = meta.get_field(fn)
+    print(fn, "permlevel=", f.permlevel, "default=", f.default)
+exit()
+2026-07-14 06:08:57,225 INFO ipython === session end ===
+2026-07-14 06:09:16,785 INFO ipython === bench console session ===
+2026-07-14 06:09:16,785 INFO ipython import frappe
+2026-07-14 06:09:16,785 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:09:16,785 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 06:09:16,785 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase2-fc@sigzen.local", "Functional Consultant")
+2026-07-14 06:09:16,785 INFO ipython fh = mkuser("phase2-fh@sigzen.local", "Functional Head")
+2026-07-14 06:09:16,785 INFO ipython po = mkuser("phase2-po@sigzen.local", "Product Owner")
+2026-07-14 06:09:16,785 INFO ipython proj = frappe.get_all("Project", filters={"project_key":"UATX"}, limit=1, pluck="name")
+2026-07-14 06:09:16,785 INFO ipython proj = proj[0] if proj else frappe.get_all("Project", limit=1, pluck="name")[0]
+2026-07-14 06:09:16,785 INFO ipython print("project:", proj)
+2026-07-14 06:09:16,785 INFO ipython frappe.set_user(fc)
+2026-07-14 06:09:16,785 INFO ipython epic = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"Phase2 test epic","work_item_type":"Epic"})
+2026-07-14 06:09:16,785 INFO ipython epic.insert()
+2026-07-14 06:09:16,785 INFO ipython print("created epic:", epic.name, "approval_status:", epic.approval_status)
+2026-07-14 06:09:16,786 INFO ipython epic.reload()
+2026-07-14 06:09:16,786 INFO ipython epic.approval_status = "Pending Functional Head"
+2026-07-14 06:09:16,786 INFO ipython epic.save()
+2026-07-14 06:09:16,786 INFO ipython print("after FC submit:", epic.approval_status)
+2026-07-14 06:09:16,786 INFO ipython try:
+    epic.approval_status = "Pending PO"
+    epic.save()
+    print("FC escalate to PO: SUCCEEDED (should have been blocked)")
+except frappe.exceptions.ValidationError as e:
+    print("FC escalate to PO correctly blocked:", str(e)[:80])
+    epic.reload()
+2026-07-14 06:09:16,786 INFO ipython frappe.set_user(fh)
+2026-07-14 06:09:16,786 INFO ipython epic.approval_status = "Pending PO"
+2026-07-14 06:09:16,786 INFO ipython epic.save()
+2026-07-14 06:09:16,786 INFO ipython print("after FH escalate:", epic.approval_status)
+2026-07-14 06:09:16,786 INFO ipython frappe.set_user(po)
+2026-07-14 06:09:16,786 INFO ipython epic.approval_status = "Approved"
+2026-07-14 06:09:16,786 INFO ipython epic.save()
+2026-07-14 06:09:16,786 INFO ipython print("after PO approve:", epic.approval_status)
+2026-07-14 06:09:16,786 INFO ipython try:
+    epic.approval_status = "Draft"
+    epic.save()
+    print("Post-approval edit: SUCCEEDED (should have been blocked)")
+except frappe.exceptions.ValidationError as e:
+    print("Post-approval immutability correctly enforced:", str(e)[:80])
+2026-07-14 06:09:16,786 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:09:16,786 INFO ipython frappe.db.rollback()
+2026-07-14 06:09:16,786 INFO ipython === session end ===
+2026-07-14 06:09:40,035 INFO ipython === bench console session ===
+2026-07-14 06:09:40,035 INFO ipython import frappe
+2026-07-14 06:09:40,035 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:09:40,036 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 06:09:40,036 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase2-fc@sigzen.local", "Functional Consultant")
+2026-07-14 06:09:40,036 INFO ipython fh = mkuser("phase2-fh@sigzen.local", "Functional Head")
+2026-07-14 06:09:40,036 INFO ipython po = mkuser("phase2-po@sigzen.local", "Product Owner")
+2026-07-14 06:09:40,036 INFO ipython proj = frappe.get_all("Project", filters={"project_key":"UATX"}, limit=1, pluck="name")
+2026-07-14 06:09:40,036 INFO ipython proj = proj[0] if proj else frappe.get_all("Project", limit=1, pluck="name")[0]
+2026-07-14 06:09:40,036 INFO ipython print("STEP0 project:", proj)
+2026-07-14 06:09:40,036 INFO ipython frappe.set_user(fc)
+2026-07-14 06:09:40,036 INFO ipython epic = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"Phase2 test epic 2","work_item_type":"Epic"})
+2026-07-14 06:09:40,036 INFO ipython epic.insert()
+2026-07-14 06:09:40,036 INFO ipython print("STEP1 created epic:", epic.name, "approval_status:", epic.approval_status)
+2026-07-14 06:09:40,036 INFO ipython epic.approval_status = "Pending Functional Head"
+2026-07-14 06:09:40,036 INFO ipython epic.save()
+2026-07-14 06:09:40,036 INFO ipython print("STEP2 after FC submit:", epic.approval_status)
+2026-07-14 06:09:40,036 INFO ipython try:
+    epic.approval_status = "Pending PO"
+    epic.save()
+    print("STEP3 FC escalate to PO: SUCCEEDED (BUG - should have been blocked)")
+except frappe.exceptions.ValidationError as e:
+    print("STEP3 FC escalate to PO correctly blocked:", str(e)[:100])
+frappe.db.rollback()
+2026-07-14 06:09:40,036 INFO ipython === session end ===
+2026-07-14 06:10:01,649 INFO ipython === bench console session ===
+2026-07-14 06:10:01,649 INFO ipython import frappe
+2026-07-14 06:10:01,649 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:10:01,650 INFO ipython fh = "phase2-fh@sigzen.local"
+2026-07-14 06:10:01,650 INFO ipython po = "phase2-po@sigzen.local"
+2026-07-14 06:10:01,650 INFO ipython epic_name = "UATX-6"
+2026-07-14 06:10:01,650 INFO ipython frappe.set_user(fh)
+2026-07-14 06:10:01,650 INFO ipython epic = frappe.get_doc("Work Item", epic_name)
+2026-07-14 06:10:01,650 INFO ipython print("STEP4 FH sees status:", epic.approval_status)
+2026-07-14 06:10:01,650 INFO ipython epic.approval_status = "Pending PO"
+2026-07-14 06:10:01,650 INFO ipython epic.save()
+2026-07-14 06:10:01,650 INFO ipython print("STEP5 after FH escalate:", epic.approval_status)
+2026-07-14 06:10:01,650 INFO ipython frappe.set_user(po)
+2026-07-14 06:10:01,650 INFO ipython epic2 = frappe.get_doc("Work Item", epic_name)
+2026-07-14 06:10:01,650 INFO ipython print("STEP6 PO sees status:", epic2.approval_status)
+2026-07-14 06:10:01,650 INFO ipython epic2.approval_status = "Approved"
+2026-07-14 06:10:01,650 INFO ipython epic2.save()
+2026-07-14 06:10:01,650 INFO ipython print("STEP7 after PO approve:", epic2.approval_status)
+2026-07-14 06:10:01,650 INFO ipython try:
+    epic3 = frappe.get_doc("Work Item", epic_name)
+    epic3.approval_status = "Draft"
+    epic3.save()
+    print("STEP8 post-approval edit SUCCEEDED (BUG - should be blocked)")
+except frappe.exceptions.ValidationError as e:
+    print("STEP8 post-approval immutability correctly enforced:", str(e)[:100])
+2026-07-14 06:10:01,650 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:10:01,650 INFO ipython frappe.db.rollback()
+2026-07-14 06:10:01,650 INFO ipython === session end ===
+2026-07-14 06:10:30,368 INFO ipython === bench console session ===
+2026-07-14 06:10:30,368 INFO ipython import frappe
+2026-07-14 06:10:30,368 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:10:30,368 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 06:10:30,368 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase2-fc@sigzen.local", "Functional Consultant")
+2026-07-14 06:10:30,368 INFO ipython fh = mkuser("phase2-fh@sigzen.local", "Functional Head")
+2026-07-14 06:10:30,368 INFO ipython po = mkuser("phase2-po@sigzen.local", "Product Owner")
+2026-07-14 06:10:30,368 INFO ipython proj = frappe.get_all("Project", filters={"project_key":"UATX"}, limit=1, pluck="name")
+2026-07-14 06:10:30,368 INFO ipython proj = proj[0] if proj else frappe.get_all("Project", limit=1, pluck="name")[0]
+2026-07-14 06:10:30,368 INFO ipython frappe.set_user(fc)
+2026-07-14 06:10:30,368 INFO ipython epic = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"Phase2 full chain","work_item_type":"Epic"})
+2026-07-14 06:10:30,368 INFO ipython epic.insert()
+2026-07-14 06:10:30,368 INFO ipython name = epic.name
+2026-07-14 06:10:30,368 INFO ipython print("STEP1 created:", name, epic.approval_status)
+2026-07-14 06:10:30,368 INFO ipython epic.approval_status = "Pending Functional Head"
+2026-07-14 06:10:30,368 INFO ipython epic.save()
+2026-07-14 06:10:30,368 INFO ipython print("STEP2 FC submit:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:10:30,368 INFO ipython frappe.set_user(fh)
+2026-07-14 06:10:30,368 INFO ipython e2 = frappe.get_doc("Work Item", name)
+2026-07-14 06:10:30,369 INFO ipython e2.approval_status = "Pending PO"
+2026-07-14 06:10:30,369 INFO ipython e2.save()
+2026-07-14 06:10:30,369 INFO ipython print("STEP3 FH escalate:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:10:30,369 INFO ipython frappe.set_user(po)
+2026-07-14 06:10:30,369 INFO ipython e3 = frappe.get_doc("Work Item", name)
+2026-07-14 06:10:30,369 INFO ipython e3.approval_status = "Approved"
+2026-07-14 06:10:30,369 INFO ipython e3.save()
+2026-07-14 06:10:30,369 INFO ipython print("STEP4 PO approve:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:10:30,369 INFO ipython try:
+    e4 = frappe.get_doc("Work Item", name)
+    e4.approval_status = "Draft"
+    e4.save()
+    print("STEP5 post-approval edit SUCCEEDED (BUG)")
+except frappe.exceptions.ValidationError as e:
+    print("STEP5 immutability enforced:", str(e)[:100])
+2026-07-14 06:10:30,369 INFO ipython frappe.set_user(fc)
+2026-07-14 06:10:30,369 INFO ipython try:
+    story = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"blocked story","work_item_type":"Story","parent_work_item":name})
+    story.flags.ignore_type_permission = True
+    story.insert()
+    print("STEP6 story-under-unapproved BUG - should be blocked (epic was actually approved by now though)")
+except frappe.exceptions.ValidationError as e:
+    print("STEP6 result:", str(e)[:100])
+2026-07-14 06:10:30,369 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:10:30,369 INFO ipython frappe.db.rollback()
+2026-07-14 06:10:30,369 INFO ipython === session end ===
+2026-07-14 06:10:47,388 INFO ipython === bench console session ===
+2026-07-14 06:10:47,388 INFO ipython import frappe
+2026-07-14 06:10:47,388 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:10:47,388 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 06:10:47,388 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase2-fc@sigzen.local", "Functional Consultant")
+2026-07-14 06:10:47,388 INFO ipython fh = mkuser("phase2-fh@sigzen.local", "Functional Head")
+2026-07-14 06:10:47,388 INFO ipython po = mkuser("phase2-po@sigzen.local", "Product Owner")
+2026-07-14 06:10:47,388 INFO ipython proj = frappe.get_all("Project", filters={"project_key":"UATX"}, limit=1, pluck="name")
+2026-07-14 06:10:47,388 INFO ipython proj = proj[0] if proj else frappe.get_all("Project", limit=1, pluck="name")[0]
+2026-07-14 06:10:47,388 INFO ipython frappe.set_user(fc)
+2026-07-14 06:10:47,388 INFO ipython epic = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"Phase2 full chain","work_item_type":"Epic"})
+2026-07-14 06:10:47,388 INFO ipython epic.insert()
+2026-07-14 06:10:47,388 INFO ipython name = epic.name
+2026-07-14 06:10:47,388 INFO ipython print("STEP1 created:", name, epic.approval_status)
+2026-07-14 06:10:47,388 INFO ipython === session end ===
+2026-07-14 06:11:11,096 INFO ipython === bench console session ===
+2026-07-14 06:11:11,096 INFO ipython import frappe
+2026-07-14 06:11:11,096 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:11:11,096 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 06:11:11,096 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase2-fc@sigzen.local", "Functional Consultant")
+2026-07-14 06:11:11,096 INFO ipython fh = mkuser("phase2-fh@sigzen.local", "Functional Head")
+2026-07-14 06:11:11,096 INFO ipython po = mkuser("phase2-po@sigzen.local", "Product Owner")
+2026-07-14 06:11:11,096 INFO ipython proj = frappe.get_all("Project", filters={"project_key":"UATX"}, limit=1, pluck="name")
+2026-07-14 06:11:11,096 INFO ipython proj = proj[0] if proj else frappe.get_all("Project", limit=1, pluck="name")[0]
+2026-07-14 06:11:11,096 INFO ipython frappe.set_user(fc)
+2026-07-14 06:11:11,096 INFO ipython epic = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"Phase2 full chain","work_item_type":"Epic"})
+2026-07-14 06:11:11,096 INFO ipython epic.insert()
+2026-07-14 06:11:11,096 INFO ipython name = epic.name
+2026-07-14 06:11:11,096 INFO ipython print("STEP1 created:", name, epic.approval_status)
+2026-07-14 06:11:11,096 INFO ipython epic.approval_status = "Pending Functional Head"
+2026-07-14 06:11:11,096 INFO ipython epic.save()
+2026-07-14 06:11:11,096 INFO ipython print("STEP2 FC submit:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:11:11,097 INFO ipython frappe.set_user(fh)
+2026-07-14 06:11:11,097 INFO ipython e2 = frappe.get_doc("Work Item", name)
+2026-07-14 06:11:11,097 INFO ipython e2.approval_status = "Pending PO"
+2026-07-14 06:11:11,097 INFO ipython e2.save()
+2026-07-14 06:11:11,097 INFO ipython print("STEP3 FH escalate:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:11:11,097 INFO ipython frappe.set_user(po)
+2026-07-14 06:11:11,097 INFO ipython e3 = frappe.get_doc("Work Item", name)
+2026-07-14 06:11:11,097 INFO ipython e3.approval_status = "Approved"
+2026-07-14 06:11:11,097 INFO ipython e3.save()
+2026-07-14 06:11:11,097 INFO ipython print("STEP4 PO approve:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:11:11,097 INFO ipython === session end ===
+2026-07-14 06:11:48,777 INFO ipython === bench console session ===
+2026-07-14 06:11:48,777 INFO ipython import frappe
+2026-07-14 06:11:48,777 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:11:48,777 INFO ipython name = "UATX-6"
+2026-07-14 06:11:48,777 INFO ipython print("current DB value:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:11:48,777 INFO ipython fh = "phase2-fh@sigzen.local"
+2026-07-14 06:11:48,777 INFO ipython print("FH roles:", frappe.get_roles(fh))
+2026-07-14 06:11:48,777 INFO ipython frappe.set_user(fh)
+2026-07-14 06:11:48,778 INFO ipython e2 = frappe.get_doc("Work Item", name)
+2026-07-14 06:11:48,778 INFO ipython print("loaded as FH, current value:", e2.approval_status)
+2026-07-14 06:11:48,778 INFO ipython from frappe.model.document import Document
+2026-07-14 06:11:48,778 INFO ipython print("permlevel access write:", e2.get_permlevel_access("write"))
+2026-07-14 06:11:48,778 INFO ipython e2.approval_status = "Pending PO"
+2026-07-14 06:11:48,778 INFO ipython print("set in-memory to:", e2.approval_status)
+2026-07-14 06:11:48,778 INFO ipython e2.save()
+2026-07-14 06:11:48,778 INFO ipython print("after save, in-memory value:", e2.approval_status)
+2026-07-14 06:11:48,778 INFO ipython print("after save, DB value:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:11:48,778 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:11:48,778 INFO ipython frappe.db.rollback()
+2026-07-14 06:11:48,778 INFO ipython === session end ===
+2026-07-14 06:12:07,315 INFO ipython === bench console session ===
+2026-07-14 06:12:07,315 INFO ipython import frappe
+2026-07-14 06:12:07,315 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:12:07,315 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 06:12:07,315 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase2-fc@sigzen.local", "Functional Consultant")
+2026-07-14 06:12:07,315 INFO ipython fh = mkuser("phase2-fh@sigzen.local", "Functional Head")
+2026-07-14 06:12:07,315 INFO ipython proj = frappe.get_all("Project", filters={"project_key":"UATX"}, limit=1, pluck="name")
+2026-07-14 06:12:07,315 INFO ipython proj = proj[0] if proj else frappe.get_all("Project", limit=1, pluck="name")[0]
+2026-07-14 06:12:07,316 INFO ipython frappe.set_user(fc)
+2026-07-14 06:12:07,316 INFO ipython epic = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"debug chain","work_item_type":"Epic"})
+2026-07-14 06:12:07,316 INFO ipython epic.insert()
+2026-07-14 06:12:07,316 INFO ipython name = epic.name
+2026-07-14 06:12:07,316 INFO ipython epic.approval_status = "Pending Functional Head"
+2026-07-14 06:12:07,316 INFO ipython epic.save()
+2026-07-14 06:12:07,316 INFO ipython print("SETUP done, name=", name, "status=", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:12:07,316 INFO ipython frappe.set_user(fh)
+2026-07-14 06:12:07,316 INFO ipython print("FH roles:", frappe.get_roles(fh))
+2026-07-14 06:12:07,316 INFO ipython e2 = frappe.get_doc("Work Item", name)
+2026-07-14 06:12:07,316 INFO ipython print("loaded as FH, current value:", e2.approval_status)
+2026-07-14 06:12:07,316 INFO ipython print("permlevel write access:", e2.get_permlevel_access("write"))
+2026-07-14 06:12:07,316 INFO ipython e2.approval_status = "Pending PO"
+2026-07-14 06:12:07,316 INFO ipython print("set in-memory to:", e2.approval_status)
+2026-07-14 06:12:07,316 INFO ipython e2.save()
+2026-07-14 06:12:07,316 INFO ipython print("after save, in-memory value:", e2.approval_status)
+2026-07-14 06:12:07,316 INFO ipython print("after save, DB value:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:12:07,316 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:12:07,316 INFO ipython frappe.db.rollback()
+2026-07-14 06:12:07,316 INFO ipython === session end ===
+2026-07-14 06:12:37,642 INFO ipython === bench console session ===
+2026-07-14 06:12:37,642 INFO ipython import frappe
+2026-07-14 06:12:37,642 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:12:37,643 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 06:12:37,643 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase2-fc@sigzen.local", "Functional Consultant")
+2026-07-14 06:12:37,643 INFO ipython fh = mkuser("phase2-fh@sigzen.local", "Functional Head")
+2026-07-14 06:12:37,643 INFO ipython po = mkuser("phase2-po@sigzen.local", "Product Owner")
+2026-07-14 06:12:37,643 INFO ipython proj = frappe.get_all("Project", filters={"project_key":"UATX"}, limit=1, pluck="name")
+2026-07-14 06:12:37,643 INFO ipython proj = proj[0] if proj else frappe.get_all("Project", limit=1, pluck="name")[0]
+2026-07-14 06:12:37,643 INFO ipython p = frappe.get_doc("Project", proj)
+2026-07-14 06:12:37,643 INFO ipython for u in (fc, fh):
+    if not frappe.db.exists("Project User", {"parent": proj, "user": u}):
+        p.append("users", {"user": u})
+p.save(ignore_permissions=True)
+2026-07-14 06:12:37,643 INFO ipython frappe.set_user(fc)
+2026-07-14 06:12:37,643 INFO ipython epic = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"full chain 2","work_item_type":"Epic"})
+2026-07-14 06:12:37,643 INFO ipython epic.insert()
+2026-07-14 06:12:37,643 INFO ipython name = epic.name
+2026-07-14 06:12:37,643 INFO ipython print("STEP1:", name, epic.approval_status)
+2026-07-14 06:12:37,643 INFO ipython epic.approval_status = "Pending Functional Head"
+2026-07-14 06:12:37,643 INFO ipython epic.save()
+2026-07-14 06:12:37,643 INFO ipython print("STEP2 FC submit:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:12:37,643 INFO ipython frappe.set_user(fh)
+2026-07-14 06:12:37,643 INFO ipython e2 = frappe.get_doc("Work Item", name)
+2026-07-14 06:12:37,643 INFO ipython e2.approval_status = "Pending PO"
+2026-07-14 06:12:37,643 INFO ipython e2.save()
+2026-07-14 06:12:37,643 INFO ipython print("STEP3 FH escalate:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:12:37,643 INFO ipython frappe.set_user(po)
+2026-07-14 06:12:37,643 INFO ipython e3 = frappe.get_doc("Work Item", name)
+2026-07-14 06:12:37,643 INFO ipython e3.approval_status = "Approved"
+2026-07-14 06:12:37,643 INFO ipython e3.save()
+2026-07-14 06:12:37,643 INFO ipython print("STEP4 PO approve:", frappe.db.get_value("Work Item", name, "approval_status"))
+2026-07-14 06:12:37,643 INFO ipython try:
+    e4 = frappe.get_doc("Work Item", name)
+    e4.approval_status = "Draft"
+    e4.save()
+    print("STEP5 post-approval edit SUCCEEDED (BUG)")
+except frappe.exceptions.ValidationError as e:
+    print("STEP5 immutability enforced:", str(e)[:100])
+2026-07-14 06:12:37,643 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:12:37,643 INFO ipython story = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"story under unapproved test","work_item_type":"Epic"})
+2026-07-14 06:12:37,643 INFO ipython story.insert()
+2026-07-14 06:12:37,643 INFO ipython unapproved_epic = story.name
+2026-07-14 06:12:37,643 INFO ipython print("STEP6 setup: unapproved epic", unapproved_epic, frappe.db.get_value("Work Item", unapproved_epic, "approval_status"))
+2026-07-14 06:12:37,643 INFO ipython try:
+    s2 = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"blocked story","work_item_type":"Story","parent_work_item":unapproved_epic})
+    s2.insert()
+    print("STEP7 story under Draft epic SUCCEEDED (BUG - should be blocked)")
+except frappe.exceptions.ValidationError as e:
+    print("STEP7 story under unapproved Epic correctly blocked:", str(e)[:120])
+2026-07-14 06:12:37,643 INFO ipython try:
+    s3 = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"allowed story","work_item_type":"Story","parent_work_item":name})
+    s3.insert()
+    print("STEP8 story under APPROVED epic:", s3.name, "SUCCEEDED correctly")
+except frappe.exceptions.ValidationError as e:
+    print("STEP8 unexpected block:", str(e)[:120])
+2026-07-14 06:12:37,643 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:12:37,643 INFO ipython frappe.db.rollback()
+2026-07-14 06:12:37,643 INFO ipython === session end ===
+2026-07-14 06:12:53,919 INFO ipython === bench console session ===
+2026-07-14 06:12:53,919 INFO ipython import frappe
+2026-07-14 06:12:53,919 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:12:53,920 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 06:12:53,920 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase2-fc@sigzen.local", "Functional Consultant")
+2026-07-14 06:12:53,920 INFO ipython fh = mkuser("phase2-fh@sigzen.local", "Functional Head")
+2026-07-14 06:12:53,920 INFO ipython po = mkuser("phase2-po@sigzen.local", "Product Owner")
+2026-07-14 06:12:53,920 INFO ipython proj = frappe.get_all("Project", filters={"project_key":"UATX"}, limit=1, pluck="name")
+2026-07-14 06:12:53,920 INFO ipython proj = proj[0] if proj else frappe.get_all("Project", limit=1, pluck="name")[0]
+2026-07-14 06:12:53,920 INFO ipython p = frappe.get_doc("Project", proj)
+2026-07-14 06:12:53,920 INFO ipython for u in (fc, fh):
+    if not frappe.db.exists("Project User", {"parent": proj, "user": u}):
+        p.append("users", {"user": u})
+p.save(ignore_permissions=True)
+2026-07-14 06:12:53,920 INFO ipython print("project users set up ok")
+2026-07-14 06:12:53,920 INFO ipython === session end ===
+2026-07-14 06:13:19,904 INFO ipython === bench console session ===
+2026-07-14 06:13:19,904 INFO ipython import frappe
+2026-07-14 06:13:19,904 INFO ipython frappe.set_user("Administrator")
+2026-07-14 06:13:19,904 INFO ipython frappe.flags.mute_emails = True
+2026-07-14 06:13:19,904 INFO ipython def mkuser(email, role):
+    if not frappe.db.exists("User", email):
+        u = frappe.get_doc({"doctype":"User","email":email,"first_name":email.split("@")[0],"send_welcome_email":0})
+        u.append("roles", {"role": role})
+        u.insert(ignore_permissions=True)
+    return email
+fc = mkuser("phase2-fc@sigzen.local", "Functional Consultant")
+2026-07-14 06:13:19,904 INFO ipython fh = mkuser("phase2-fh@sigzen.local", "Functional Head")
+2026-07-14 06:13:19,904 INFO ipython po = mkuser("phase2-po@sigzen.local", "Product Owner")
+2026-07-14 06:13:19,904 INFO ipython proj = frappe.get_all("Project", filters={"project_key":"UATX"}, limit=1, pluck="name")
+2026-07-14 06:13:19,904 INFO ipython proj = proj[0] if proj else frappe.get_all("Project", limit=1, pluck="name")[0]
+2026-07-14 06:13:19,904 INFO ipython p = frappe.get_doc("Project", proj)
+2026-07-14 06:13:19,904 INFO ipython for u in (fc, fh):
+    if not frappe.db.exists("Project User", {"parent": proj, "user": u}):
+        p.append("users", {"user": u})
+p.save(ignore_permissions=True)
+2026-07-14 06:13:19,904 INFO ipython frappe.set_user(fc)
+2026-07-14 06:13:19,904 INFO ipython epic = frappe.get_doc({"doctype":"Work Item","project":proj,"subject":"full chain 2","work_item_type":"Epic"})
+2026-07-14 06:13:19,904 INFO ipython epic.insert()
+2026-07-14 06:13:19,904 INFO ipython name = epic.name
+2026-07-14 06:13:19,904 INFO ipython print("STEP1:", name, epic.approval_status)
+2026-07-14 06:13:19,904 INFO ipython epic.approval_status = "Pending Functional Head"
+2026-07-14 06:13:19,904 INFO ipython epic.save()
